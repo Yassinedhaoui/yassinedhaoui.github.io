@@ -280,6 +280,59 @@
       padding: 8px 14px; border-radius: 999px;
       background: var(--grad-soft); border: 1px solid rgba(189,120,255,.35); color: var(--text);
     }
+    .icon-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .skill-tile {
+      background: linear-gradient(160deg, rgba(24, 34, 47, 0.88), rgba(13, 20, 29, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      backdrop-filter: blur(8px);
+    }
+    .skill-tile:hover {
+      transform: translateY(-4px);
+      border-color: rgba(189, 120, 255, 0.55);
+      box-shadow: 0 14px 28px -14px rgba(189, 120, 255, 0.45);
+    }
+    .skill-tile .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(10, 15, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+    .skill-tile .tile-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+    .skill-tile .tile-name {
+      font-family: var(--mono);
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .skill-tile .tile-cat {
+      font-size: .65rem;
+      color: var(--muted-2);
+      font-family: var(--mono);
+    }
     .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
     .skill-box h3 { font-size: 1.02rem; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -596,6 +649,144 @@
         <span class="core-badge">Firewalls</span>
         <span class="core-badge">Virtualization (Cloud / IaC)</span>
         <span class="core-badge">Python</span>
+      </div>
+
+      <div class="icon-tiles-grid" id="skillTilesGrid">
+        <!-- Nmap -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#38bdf8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <span class="tile-name">Nmap</span>
+          <span class="tile-cat">Recon / Audit</span>
+        </div>
+
+        <!-- Wireshark -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#38bdf8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17c3-6 8-11 18-12-2 5-5 9-9 11l2 3-5-1-2 3-2-5z"/></svg>
+          </div>
+          <span class="tile-name">Wireshark</span>
+          <span class="tile-cat">Packet Analysis</span>
+        </div>
+
+        <!-- Python -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#facc15;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-3.5 0-3.5 1.6-3.5 3.2V8h7v1H6.5C4.5 9 3 10.5 3 13s1.3 4 3.2 4H8v-2.2c0-1.6 1.4-2.8 3-2.8h4.5c1.4 0 2.5-1.1 2.5-2.5V6.2C18 4.4 16.2 3 12 3z"/><circle cx="9.8" cy="5.5" r=".8" fill="currentColor"/></svg>
+          </div>
+          <span class="tile-name">Python</span>
+          <span class="tile-cat">Scripting</span>
+        </div>
+
+        <!-- Netmiko -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#bd78ff; font-size:.72rem;">NET</div>
+          <span class="tile-name">Netmiko</span>
+          <span class="tile-cat">Network CLI</span>
+        </div>
+
+        <!-- Java -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#fb923c;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10h10v5a4 4 0 01-4 4h-2a4 4 0 01-4-4v-5z"/><path d="M16 11h2a2 2 0 010 4h-2M9 4c0 1.5 2 1.5 2 3M13 4c0 1.5 2 1.5 2 3"/></svg>
+          </div>
+          <span class="tile-name">Java</span>
+          <span class="tile-cat">OOP / Apps</span>
+        </div>
+
+        <!-- C# -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#c084fc; font-size:.92rem;">C#</div>
+          <span class="tile-name">C#</span>
+          <span class="tile-cat">Development</span>
+        </div>
+
+        <!-- Ubuntu -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#fb7185;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="4" r="1.5" fill="currentColor"/><circle cx="18.9" cy="16" r="1.5" fill="currentColor"/><circle cx="5.1" cy="16" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <span class="tile-name">Ubuntu</span>
+          <span class="tile-cat">Linux OS</span>
+        </div>
+
+        <!-- Kali Linux -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#60a5fa;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18C8 10 14 6 20 5c-2 5-5 9-9 11l3 3-10-1z"/></svg>
+          </div>
+          <span class="tile-name">Kali Linux</span>
+          <span class="tile-cat">Security Lab</span>
+        </div>
+
+        <!-- Oracle SQL -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#f87171; font-size:.66rem;">ORACLE</div>
+          <span class="tile-name">Oracle SQL</span>
+          <span class="tile-cat">Database</span>
+        </div>
+
+        <!-- VMware -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#38bdf8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="10" height="10" rx="2"/><rect x="10" y="5" width="10" height="10" rx="2"/></svg>
+          </div>
+          <span class="tile-name">VMware</span>
+          <span class="tile-cat">ESXi / vSphere</span>
+        </div>
+
+        <!-- VirtualBox -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#818cf8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 12h5l2-3 2 6 2-3h5"/></svg>
+          </div>
+          <span class="tile-name">VirtualBox</span>
+          <span class="tile-cat">Virtualization</span>
+        </div>
+
+        <!-- Cisco -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#22d3ee;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12v4M9 9v7M12 6v10M15 9v7M19 12v4"/></svg>
+          </div>
+          <span class="tile-name">Cisco IOS</span>
+          <span class="tile-cat">Routing / MPLS</span>
+        </div>
+
+        <!-- GNS3 -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#a78bfa; font-size:.75rem;">GNS3</div>
+          <span class="tile-name">GNS3</span>
+          <span class="tile-cat">WAN Simulation</span>
+        </div>
+
+        <!-- pfSense -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#ff72c6;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5L12 3z"/></svg>
+          </div>
+          <span class="tile-name">pfSense</span>
+          <span class="tile-cat">Firewall / NAT</span>
+        </div>
+
+        <!-- Docker & IaC -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#34d399;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="8" rx="2"/><path d="M6 11V8h3v3M10 11V6h3v5M14 11V8h3v3"/></svg>
+          </div>
+          <span class="tile-name">Docker &amp; IaC</span>
+          <span class="tile-cat">Terraform / LocalStack</span>
+        </div>
+
+        <!-- MySQL -->
+        <div class="skill-tile">
+          <div class="tile-icon" style="color:#38bdf8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          </div>
+          <span class="tile-name">MySQL</span>
+          <span class="tile-cat">Relational DB</span>
+        </div>
       </div>
 
       <div class="skills-grid">
