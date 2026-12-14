@@ -317,11 +317,11 @@
     /* ============ Responsive ============ */
     @media (max-width: 940px){
       section.snap-section { min-height: auto; justify-content: flex-start; padding: calc(var(--nav-h) + 38px) 0 56px; }
-      .hero-inner { grid-template-columns:1fr; gap:20px; }
-      .hero-copy { text-align:center; }
+      .hero-inner { grid-template-columns:1fr; gap:22px; }
+      .hero-stage { order: -1; width:min(100%,520px); margin:0 auto; min-height:390px; }
+      .hero-copy { order: 1; text-align:center; }
       .hero .lead { margin-left:auto; margin-right:auto; }
       .hero-actions,.hero-quicklinks { justify-content:center; }
-      .hero-stage { width:min(100%,520px); margin:0 auto; min-height:400px; }
       .stage-code { right:8px; }
       .node-left { left:4px; }
       .node-right { right:4px; }
@@ -346,18 +346,23 @@
       .contact-card { padding: 28px 18px; }
     }
     @media (max-width: 540px) {
-      section.hero.snap-section { padding-top:calc(var(--nav-h) + 28px); padding-bottom:36px; }
-      .hero h1 { font-size:clamp(2.45rem,11.5vw,3.4rem); }
-      .hero-stage { min-height:340px; margin-top:4px; }
-      .portrait-panel { height:295px; width:min(64%,240px); border-radius:140px 140px 24px 24px; }
-      .stage-code { top:16px; right:0; padding:8px 10px; }
+      section.hero.snap-section { padding-top:calc(var(--nav-h) + 20px); padding-bottom:36px; }
+      .hero h1 { font-size:clamp(2.3rem,10.5vw,3.2rem); }
+      .hero .badge { margin-bottom: 14px; }
+      .hero .role { margin-top: 14px; }
+      .hero p.lead { margin-top: 12px; }
+      .hero-actions { margin-top: 18px; }
+      .hero-quicklinks { margin-top: 18px; }
+      .hero-stage { min-height:330px; margin-top:0; }
+      .portrait-panel { height:285px; width:min(64%,235px); border-radius:140px 140px 24px 24px; }
+      .stage-code { top:14px; right:0; padding:8px 10px; }
       .stage-code b { font-size:.6rem; }
       .stage-code span,.stage-code i { font-size:.5rem; }
-      .stage-node { min-width:116px; padding:8px 10px; }
+      .stage-node { min-width:114px; padding:8px 10px; }
       .stage-node b { font-size:.56rem; }
       .stage-node small { font-size:.47rem; }
-      .node-left { left:0; bottom:74px; }
-      .node-right { right:0; bottom:48px; }
+      .node-left { left:0; bottom:70px; }
+      .node-right { right:0; bottom:44px; }
       .stage-location { font-size:.52rem; }
       .tl-item .date { margin-left: 0; width: 100%; }
     }
