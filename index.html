@@ -3,49 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0f16" />
+  <meta name="theme-color" content="#0b0910" />
   <meta name="description" content="Yassine Dhaoui — 3rd-year Network & Systems Engineering student (Networks & Infrastructure Security). Enterprise WAN/MPLS, firewalls, virtualization, and Infrastructure as Code." />
-  <meta property="og:title" content="Yassine Dhaoui — Network & Infrastructure Security Engineer" />
-  <meta property="og:description" content="Network & Systems Engineering student specializing in enterprise network architecture, security, virtualization and IaC." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://yassinedhaoui.github.io/" />
   <title>Yassine Dhaoui · Network & Infrastructure Security</title>
 
-  <!-- Fonts (graceful fallback to system fonts if offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-    /* ============ Design tokens ============ */
     :root {
-      --bg:        #0a0f16;
-      --bg-2:      #0d141d;
-      --surface:   #121a25;
-      --surface-2: #18222f;
-      --border:    #233042;
-      --border-2:  #2e3c50;
-      --text:      #e7eef6;
-      --muted:     #93a2b5;
-      --muted-2:   #6b7a8d;
-      --accent:    #38bdf8; /* sky */
-      --accent-2:  #34d399; /* emerald */
-      --accent-3:  #818cf8; /* indigo */
-      --danger:    #f87171;
-      --grad:      linear-gradient(135deg, var(--accent), var(--accent-2));
-      --grad-soft: linear-gradient(135deg, rgba(56,189,248,.15), rgba(52,211,153,.12));
-      --shadow:    0 18px 45px -20px rgba(0,0,0,.7);
-      --radius:    16px;
-      --radius-sm: 10px;
-      --maxw:      1140px;
-      --nav-h:     68px;
+      --bg:        #0b0910;
+      --bg-2:      #100d18;
+      --surface:   #151220;
+      --surface-2: #1c182a;
+      --border:    rgba(255, 255, 255, .1);
+      --border-2:  rgba(255, 255, 255, .18);
+      --text:      #f5f4f8;
+      --muted:     #a8a2b8;
+      --muted-2:   #767089;
+      --accent:    #8b5cf6;
+      --accent-2:  #ec4899;
+      --accent-3:  #f59e0b;
+      --cyan:      #38bdf8;
+      --grad:      linear-gradient(90deg, #7c3aed 0%, #c026d3 55%, #f59e0b 100%);
+      --radius:    18px;
+      --radius-sm: 12px;
+      --maxw:      1160px;
       --mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --sans:      'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* ============ Reset ============ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       font-family: var(--sans);
       background: var(--bg);
@@ -55,1012 +45,500 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    img { display: block; max-width: 100%; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     ul { list-style: none; }
-    ::selection { background: rgba(56,189,248,.3); color: #fff; }
 
-    /* ============ Layout helpers ============ */
-    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
-    section { padding: 96px 0; position: relative; }
-    .section-head { margin-bottom: 46px; }
-    .eyebrow {
-      font-family: var(--mono); font-size: .8rem; letter-spacing: .18em;
-      text-transform: uppercase; color: var(--accent); font-weight: 600;
-      display: inline-flex; align-items: center; gap: 10px;
-    }
-    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); display: inline-block; }
-    .section-title { font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; margin-top: 14px; }
-    .section-sub { color: var(--muted); max-width: 640px; margin-top: 12px; }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    section { padding: 92px 0; position: relative; }
 
-    /* ============ Nav ============ */
-    header.nav {
-      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 100;
-      background: rgba(10,15,22,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid transparent; transition: border-color .3s, background .3s;
-    }
-    header.nav.scrolled { border-bottom-color: var(--border); background: rgba(10,15,22,.88); }
-    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .logo { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.01em; font-size: 1.02rem; }
-    .logo .dot {
-      width: 30px; height: 30px; border-radius: 9px; background: var(--grad);
-      display: grid; place-items: center; font-family: var(--mono); font-size: .82rem; color: #04121c; font-weight: 800;
-      box-shadow: 0 6px 18px -6px rgba(56,189,248,.6);
-    }
-    .logo span.sub { color: var(--muted); font-weight: 500; font-size: .82rem; font-family: var(--mono); }
-    .nav-links { display: flex; align-items: center; gap: 4px; }
-    .nav-links a {
-      padding: 9px 14px; border-radius: 9px; font-size: .92rem; font-weight: 500; color: var(--muted);
-      transition: color .2s, background .2s; position: relative;
-    }
-    .nav-links a:hover { color: var(--text); background: var(--surface); }
-    .nav-links a.active { color: var(--text); }
-    .nav-links a.active::after {
-      content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px;
-      background: var(--grad); border-radius: 2px;
-    }
-    .nav-cta { margin-left: 8px; }
-    .hamburger { display: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); position: relative; }
-    .hamburger span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--text); border-radius: 2px; transition: transform .28s, opacity .28s; }
-    .hamburger span:nth-child(1) { top: 15px; }
-    .hamburger span:nth-child(2) { top: 20px; }
-    .hamburger span:nth-child(3) { top: 25px; }
-    body.nav-open .hamburger span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
-    body.nav-open .hamburger span:nth-child(2) { opacity: 0; }
-    body.nav-open .hamburger span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-
-    /* ============ Buttons ============ */
-    .btn {
-      display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 11px;
-      font-weight: 600; font-size: .94rem; transition: transform .15s, box-shadow .25s, background .25s, border-color .25s;
-      border: 1px solid transparent; white-space: nowrap;
-    }
-    .btn-primary { background: var(--grad); color: #04121c; box-shadow: 0 12px 28px -12px rgba(56,189,248,.7); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(56,189,248,.85); }
-    .btn-ghost { border-color: var(--border-2); color: var(--text); background: var(--surface); }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .btn svg { width: 17px; height: 17px; }
-
-    /* ============ Hero + Server Rack Background ============ */
-    .hero { padding-top: calc(var(--nav-h) + 70px); padding-bottom: 90px; position: relative; overflow: hidden; }
-    .hero::before {
-      content: ""; position: absolute; inset: 0; z-index: 0;
-      background:
-        linear-gradient(180deg, rgba(10,15,22,.72) 0%, rgba(10,15,22,.84) 65%, var(--bg) 100%),
-        radial-gradient(900px 500px at 78% -8%, rgba(56,189,248,.18), transparent 60%),
-        radial-gradient(700px 480px at 10% 12%, rgba(52,211,153,.14), transparent 55%);
+    /* ============ Floating Pill Header ============ */
+    header.topbar-nav {
+      position: fixed; top: 18px; left: 0; right: 0; z-index: 100;
       pointer-events: none;
     }
-    .rack-bg {
-      position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      opacity: .24;
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 65% 38%, #000 25%, transparent 82%);
-              mask-image: radial-gradient(ellipse 85% 75% at 65% 38%, #000 25%, transparent 82%);
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      pointer-events: auto;
     }
-    .rack-bg svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .grid-overlay {
-      position: absolute; inset: 0; z-index: 0; opacity: .28; pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 46px 46px;
-      -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 30%, transparent 78%);
-              mask-image: radial-gradient(circle at 50% 30%, #000 30%, transparent 78%);
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: rgba(21, 18, 32, .75); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); font-family: var(--mono); font-weight: 800; font-size: .9rem;
+      color: #c4b5fd;
     }
-    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr .95fr; gap: 50px; align-items: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px;
-      border: 1px solid var(--border-2); background: rgba(18,26,37,.88); font-size: .82rem; color: var(--muted);
-      font-family: var(--mono); margin-bottom: 22px;
+    .pill-menu {
+      display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+      background: rgba(20, 17, 30, .72); border: 1px solid var(--border);
+      backdrop-filter: blur(14px); box-shadow: 0 14px 36px -14px rgba(0, 0, 0, .85);
     }
-    .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: pulse 2s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6);} 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0);} 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0);} }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
-    .hero .role { font-family: var(--mono); color: var(--muted); font-size: clamp(.92rem, 1.9vw, 1.1rem); margin-top: 16px; font-weight: 500; line-height: 1.5; }
-    .hero .role .hl { color: var(--accent); font-weight: 600; }
-    .hero p.lead { color: var(--muted); margin-top: 18px; max-width: 560px; font-size: 1.04rem; }
-    .hero-actions { display: flex; gap: 13px; margin-top: 30px; flex-wrap: wrap; }
-    .hero-meta { display: flex; gap: 26px; margin-top: 34px; flex-wrap: wrap; }
-    .hero-meta .item .k { font-family: var(--mono); font-size: .78rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: .1em; }
-    .hero-meta .item .v { font-weight: 600; font-size: 1.05rem; margin-top: 2px; }
+    .pill-menu a {
+      padding: 8px 16px; border-radius: 999px; font-size: .86rem; font-weight: 500;
+      color: var(--muted); transition: color .2s, background .2s;
+    }
+    .pill-menu a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+    .contact-pill {
+      padding: 10px 22px; border-radius: 999px; font-size: .88rem; font-weight: 600;
+      background: var(--grad); color: #fff; box-shadow: 0 10px 28px -10px rgba(192, 38, 211, .75);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .contact-pill:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -10px rgba(245, 158, 11, .75); }
 
-    /* Hero terminal card */
-    .hero-card {
-      width: 100%;
-      background: linear-gradient(160deg, rgba(18,26,37,.94), rgba(13,20,29,.96)); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    /* ============ Hero Inspired by Reference ============ */
+    .hero-stage {
+      min-height: 100vh; padding-top: 96px; padding-bottom: 40px;
+      position: relative; overflow: hidden; display: flex; align-items: center;
+      background:
+        radial-gradient(680px 420px at 22% 62%, rgba(124, 58, 237, .26), transparent 65%),
+        radial-gradient(620px 380px at 84% 28%, rgba(217, 70, 239, .16), transparent 62%),
+        radial-gradient(540px 360px at 95% 18%, rgba(245, 158, 11, .16), transparent 60%),
+        var(--bg);
     }
-    .hero-card .topbar { display: flex; align-items: center; gap: 7px; margin-bottom: 16px; }
-    .hero-card .topbar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .hero-card .topbar i:nth-child(1){ background: #ff5f57; } .hero-card .topbar i:nth-child(2){ background: #febc2e; } .hero-card .topbar i:nth-child(3){ background: #28c840; }
-    .hero-card .topbar .title { margin-left: 8px; font-family: var(--mono); font-size: .76rem; color: var(--muted-2); }
-    .term { font-family: var(--mono); font-size: .82rem; line-height: 1.85; color: var(--muted); }
-    .term .cmd { color: var(--accent-2); } .term .flag { color: var(--accent); } .term .cmt { color: var(--muted-2); }
-    .term .ok { color: var(--accent-2); } .term .host { color: var(--accent-3); }
-    .skillbars { margin-top: 18px; display: grid; gap: 12px; }
-    .skillbars .sb .lab { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-bottom: 6px; font-family: var(--mono); }
-    .skillbars .sb .track { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
-    .skillbars .sb .fill { height: 100%; background: var(--grad); border-radius: 99px; width: 0; transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
+    .waves-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .75;
+    }
+    .waves-bg svg { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Social row */
-    .social-row { display: flex; align-items: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
-    .social-row .lbl { font-family: var(--mono); font-size: .72rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: .14em; margin-right: 4px; }
-    .soc-btn {
-      width: 46px; height: 46px; border-radius: 13px; border: 1px solid var(--border-2); background: var(--surface);
-      display: grid; place-items: center; color: var(--muted); transition: .2s;
+    .stage-grid {
+      position: relative; z-index: 2; width: 100%;
+      display: grid; grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: center; gap: 20px; min-height: 540px;
     }
-    .soc-btn:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow); }
-    .soc-btn.copied { color: var(--accent-2); border-color: var(--accent-2); }
-    .soc-btn svg { width: 20px; height: 20px; }
 
-    /* ============ About + Photo ============ */
-    .about-grid { display: grid; grid-template-columns: 1.15fr .95fr; gap: 44px; align-items: start; }
-    .about-grid p { color: var(--muted); margin-bottom: 16px; }
-    .about-grid p strong { color: var(--text); font-weight: 600; }
-    .facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 6px; }
-    .fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
-    .fact .ic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); margin-bottom: 10px; }
-    .fact .ic svg { width: 19px; height: 19px; }
-    .fact h4 { font-size: .95rem; } .fact p { font-size: .84rem; color: var(--muted); margin-top: 3px; }
+    /* Left column: Hello + Specialties */
+    .left-col { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 28px 0; }
+    .hello-title { font-size: clamp(2.4rem, 4.4vw, 3.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+    .hello-sub {
+      margin-top: 14px; max-width: 250px; font-size: .88rem; color: var(--muted); line-height: 1.5;
+    }
+    .spec-list { margin-top: 68px; display: flex; flex-direction: column; gap: 24px; }
+    .spec-item { display: flex; align-items: center; gap: 12px; font-size: .92rem; font-weight: 500; color: #e2dfec; }
+    .spec-line { display: flex; align-items: center; width: 64px; flex-shrink: 0; }
+    .spec-line .dot-pt { width: 6px; height: 6px; border-radius: 50%; background: #d8d4e3; }
+    .spec-line .seg-1 { width: 32px; height: 1px; background: rgba(255, 255, 255, .32); }
+    .spec-line .seg-2 {
+      width: 26px; height: 1px; background: rgba(255, 255, 255, .32);
+      transform: rotate(-28deg); transform-origin: left center;
+    }
 
-    .about-side { display: grid; gap: 18px; }
-    .profile-card {
-      background: linear-gradient(155deg, var(--surface), var(--bg-2));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 20px;
+    /* Center column: Portrait */
+    .center-portrait { position: relative; display: flex; justify-content: center; align-items: flex-end; align-self: stretch; }
+    .portrait-frame {
+      position: relative; width: 340px; max-width: 100%; height: 470px;
+      border-radius: 28px 28px 0 0; overflow: hidden;
+      background: linear-gradient(180deg, rgba(139, 92, 246, .22), rgba(21, 18, 32, .85));
+      border: 1px solid rgba(255, 255, 255, .12); border-bottom: none;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, .85);
+      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+              mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     }
-    .avatar-wrap {
-      position: relative; width: 132px; height: 132px; border-radius: 22px; padding: 3px; flex-shrink: 0;
-      background: var(--grad); box-shadow: 0 18px 40px -18px rgba(56,189,248,.65);
+    .portrait-fallback {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: var(--mono); font-size: 3.4rem; font-weight: 800; color: #c4b5fd;
     }
-    .avatar-fallback {
-      position: absolute; inset: 3px; border-radius: 19px; background: var(--surface-2);
-      display: grid; place-items: center; font-family: var(--mono); font-weight: 800; font-size: 2rem; color: var(--accent);
+    .portrait-img {
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 14%;
     }
-    .avatar-img {
-      position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 19px;
-      object-fit: cover; object-position: center 15%; background: var(--surface-2); z-index: 1; transition: opacity .35s;
-    }
-    .profile-meta .p-tag {
-      font-family: var(--mono); font-size: .74rem; color: var(--accent-2);
-      text-transform: uppercase; letter-spacing: .1em;
-    }
-    .profile-meta h3 { font-size: 1.15rem; margin-top: 4px; }
-    .profile-meta p { font-size: .86rem; color: var(--muted); margin: 6px 0 0; }
 
-    /* ============ Experience timeline ============ */
-    .timeline { position: relative; padding-left: 30px; }
-    .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2), transparent); }
-    .tl-item { position: relative; padding-bottom: 38px; }
-    .tl-item:last-child { padding-bottom: 0; }
-    .tl-item::before {
-      content: ""; position: absolute; left: -30px; top: 5px; width: 16px; height: 16px; border-radius: 50%;
-      background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(56,189,248,.12);
+    /* Right column: Connector nodes + Name */
+    .right-col { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 28px 0; align-items: flex-start; }
+    .connectors { display: flex; flex-direction: column; gap: 18px; width: 100%; position: relative; }
+    .conn-row { display: flex; align-items: center; }
+    .conn-row.r1 { padding-left: 8px; }
+    .conn-row.r2 { padding-left: 44px; }
+    .conn-row.r3 { padding-left: 84px; }
+    .conn-rail { width: 46px; height: 1px; background: rgba(255, 255, 255, .28); }
+    .conn-rail.long { width: 92px; }
+    .soc-diamond-btn {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: rgba(20, 17, 32, .85); border: 1px solid rgba(255, 255, 255, .28);
+      display: grid; place-items: center; color: #f5f4f8; flex-shrink: 0;
+      transition: transform .2s, border-color .2s, color .2s;
     }
-    .tl-item .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 4px; }
-    .tl-item .role { font-size: 1.1rem; font-weight: 700; }
-    .tl-item .org { color: var(--accent); font-weight: 600; }
-    .tl-item .date { font-family: var(--mono); font-size: .8rem; color: var(--muted-2); margin-left: auto; }
-    .tl-item .loc { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
-    .tl-item ul.pts { display: grid; gap: 8px; }
-    .tl-item ul.pts li { position: relative; padding-left: 22px; color: var(--muted); font-size: .94rem; }
-    .tl-item ul.pts li::before { content: "▸"; position: absolute; left: 0; color: var(--accent-2); }
+    .soc-diamond-btn:hover { transform: translateY(-2px); border-color: #c084fc; color: #e9d5ff; }
+    .soc-diamond-btn svg { width: 18px; height: 18px; }
 
-    /* ============ Projects ============ */
-    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
-    .filter-tab {
-      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--surface);
-      font-size: .86rem; font-weight: 500; color: var(--muted); transition: all .2s; font-family: var(--mono);
+    .identity-block { margin-top: 42px; }
+    .identity-block .iam { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; color: #f5f4f8; }
+    .identity-block .fullname {
+      font-size: clamp(2.3rem, 4.4vw, 3.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.03em;
+      margin-top: 4px; color: #ffffff;
     }
-    .filter-tab:hover { color: var(--text); border-color: var(--accent); }
-    .filter-tab.active { background: var(--grad); color: #04121c; border-color: transparent; font-weight: 600; }
-    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .proj-card {
-      background: linear-gradient(160deg, var(--surface), var(--bg-2)); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px; cursor: pointer; position: relative; overflow: hidden;
-      transition: transform .25s, border-color .25s, box-shadow .25s; display: flex; flex-direction: column;
+    .identity-block .role-note {
+      margin-top: 10px; font-family: var(--mono); font-size: .78rem; color: #d8b4fe;
     }
-    .proj-card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(400px 200px at 90% 0%, rgba(56,189,248,.1), transparent 60%); opacity: 0; transition: opacity .3s; }
-    .proj-card:hover { transform: translateY(-5px); border-color: var(--border-2); box-shadow: var(--shadow); }
-    .proj-card:hover::after { opacity: 1; }
-    .proj-card .pc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .proj-card .pc-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); flex-shrink: 0; }
-    .proj-card .pc-icon svg { width: 22px; height: 22px; }
-    .proj-card h3 { font-size: 1.12rem; margin-top: 16px; letter-spacing: -.01em; }
-    .proj-card .pc-desc { color: var(--muted); font-size: .92rem; margin-top: 9px; flex: 1; }
-    .proj-card .pc-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
-    .chip { font-family: var(--mono); font-size: .72rem; padding: 4px 9px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
-    .chip.cat { background: rgba(56,189,248,.1); border-color: rgba(56,189,248,.25); color: var(--accent); }
-    .proj-card .pc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; font-size: .85rem; color: var(--accent); font-weight: 600; }
-    .proj-card .pc-foot .arrow { transition: transform .25s; }
-    .proj-card:hover .pc-foot .arrow { transform: translateX(4px); }
-    .proj-empty { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 40px; border: 1px dashed var(--border-2); border-radius: var(--radius); }
 
-    /* ============ Modal ============ */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 200; background: rgba(4,8,12,.72); backdrop-filter: blur(6px);
-      display: flex; align-items: flex-end; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; padding: 0;
+    /* ============ About Section ============ */
+    .sec-tag {
+      font-family: var(--mono); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+      color: #c084fc; font-weight: 600;
     }
-    .modal-overlay.open { opacity: 1; visibility: visible; }
-    .modal {
-      background: var(--bg-2); border: 1px solid var(--border-2); border-bottom: none;
-      border-radius: 20px 20px 0 0; width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto;
-      transform: translateY(40px); transition: transform .35s cubic-bezier(.2,.8,.2,1); box-shadow: var(--shadow);
+    .sec-title { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; margin-top: 10px; }
+    .sec-sub { color: var(--muted); max-width: 640px; margin-top: 10px; }
+
+    .about-layout { display: grid; grid-template-columns: 1.15fr .95fr; gap: 36px; margin-top: 36px; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .about-text p strong { color: var(--text); }
+    .mini-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .mcard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px;
     }
-    .modal-overlay.open .modal { transform: translateY(0); }
-    @media (min-width: 720px){ .modal-overlay { align-items: center; padding: 24px; } .modal { border-radius: 20px; border-bottom: 1px solid var(--border-2); } }
-    .modal-head { position: sticky; top: 0; background: linear-gradient(var(--bg-2), rgba(13,20,29,.96)); padding: 22px 26px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 16px; z-index: 2; }
-    .modal-head .mh-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); flex-shrink: 0; }
-    .modal-head h3 { font-size: 1.3rem; letter-spacing: -.01em; }
-    .modal-head .mh-sub { color: var(--muted); font-size: .88rem; margin-top: 3px; }
-    .modal-close { margin-left: auto; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); display: grid; place-items: center; color: var(--muted); transition: .2s; flex-shrink: 0; }
-    .modal-close:hover { color: var(--text); border-color: var(--danger); }
-    .modal-body { padding: 22px 26px 30px; }
-    .modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .mfield { margin-bottom: 22px; }
-    .mfield h4 { display: flex; align-items: center; gap: 9px; font-size: .95rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 9px; }
-    .mfield h4 svg { width: 16px; height: 16px; }
-    .mfield p { color: var(--muted); font-size: .95rem; }
-    .mfield ul { display: grid; gap: 8px; }
-    .mfield ul li { position: relative; padding-left: 22px; color: var(--muted); font-size: .94rem; }
-    .mfield ul li::before { content: "▸"; position: absolute; left: 0; color: var(--accent-2); }
-    .mfield .tech { display: flex; flex-wrap: wrap; gap: 8px; }
-    .modal-foot { display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+    .mcard h4 { font-size: .95rem; margin-bottom: 4px; color: #f5f4f8; }
+    .mcard p { font-size: .84rem; color: var(--muted); margin: 0; }
 
-    /* ============ Skills ============ */
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-    .skill-box h3 { font-size: 1.02rem; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .skill-box h3 .si { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); }
-    .skill-box h3 .si svg { width: 17px; height: 17px; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .lang-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .lang-pill { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border-2); background: var(--surface); font-weight: 500; }
-    .lang-pill small { display: block; color: var(--muted); font-size: .76rem; font-family: var(--mono); }
+    .info-panel {
+      background: linear-gradient(160deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+      display: grid; gap: 18px;
+    }
+    .info-row-item .k { font-family: var(--mono); font-size: .74rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: .1em; }
+    .info-row-item .v { font-weight: 600; margin-top: 3px; }
+    .info-row-item .s { font-size: .85rem; color: var(--muted); }
 
-    /* ============ Leadership ============ */
-    .lead-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
-    .lead-card { background: linear-gradient(150deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: relative; overflow: hidden; }
-    .lead-card .lc-badge { font-family: var(--mono); font-size: .76rem; color: var(--accent-2); margin-bottom: 10px; display: inline-block; }
-    .lead-card h3 { font-size: 1.12rem; } .lead-card .org { color: var(--accent); font-weight: 600; font-size: .92rem; margin-top: 3px; }
-    .lead-card p { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+    /* ============ Experience & Projects ============ */
+    .exp-list { display: grid; gap: 18px; margin-top: 34px; }
+    .exp-card {
+      background: linear-gradient(160deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
+    }
+    .exp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .exp-role { font-size: 1.12rem; font-weight: 700; }
+    .exp-org { color: #c084fc; font-weight: 600; }
+    .exp-date { font-family: var(--mono); font-size: .8rem; color: var(--muted-2); }
+    .exp-loc { font-size: .86rem; color: var(--muted); margin: 4px 0 12px; }
+    .exp-bullets { display: grid; gap: 7px; }
+    .exp-bullets li { position: relative; padding-left: 18px; color: var(--muted); font-size: .92rem; }
+    .exp-bullets li::before { content: "▸"; position: absolute; left: 0; color: #e879f9; }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px; }
+    .proj-box {
+      background: linear-gradient(160deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .proj-box h3 { font-size: 1.08rem; }
+    .proj-box p { font-size: .9rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-family: var(--mono); font-size: .72rem; padding: 4px 9px; border-radius: 7px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
 
     /* ============ Contact ============ */
-    .contact-card { background: linear-gradient(150deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 22px; padding: 44px; text-align: center; position: relative; overflow: hidden; }
-    .contact-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 300px at 50% -20%, rgba(56,189,248,.14), transparent 60%); }
-    .contact-card > * { position: relative; }
-    .contact-card h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; }
-    .contact-card p { color: var(--muted); max-width: 520px; margin: 14px auto 28px; }
-    .copy-row { display: inline-flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 12px; padding: 6px 6px 6px 16px; font-family: var(--mono); }
-    .copy-row .email { font-size: .95rem; color: var(--text); }
-    .copy-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 9px; background: var(--grad); color: #04121c; font-weight: 600; font-size: .85rem; transition: transform .15s; }
-    .copy-btn:hover { transform: translateY(-1px); }
-    .copy-btn.copied { background: var(--accent-2); }
-    .copy-btn svg { width: 15px; height: 15px; }
-    .socials { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
-    .socials a { display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); font-size: .9rem; font-weight: 500; transition: .2s; }
-    .socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .socials a svg { width: 18px; height: 18px; }
-
-    /* ============ Footer ============ */
-    footer { border-top: 1px solid var(--border); padding: 34px 0; }
-    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted-2); font-size: .86rem; }
-    .foot-inner a:hover { color: var(--accent); }
-
-    /* ============ Reveal animation ============ */
-    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-    .reveal.is-visible { opacity: 1; transform: none; }
-    .reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
-
-    /* ============ Responsive ============ */
-    @media (max-width: 940px){
-      .hero-inner { grid-template-columns: 1fr; gap: 38px; }
-      .about-grid { grid-template-columns: 1fr; gap: 30px; }
-      .skills-grid { grid-template-columns: repeat(2,1fr); }
-      .proj-grid { grid-template-columns: 1fr; }
-      .lead-grid { grid-template-columns: 1fr; }
+    .contact-banner {
+      background: linear-gradient(145deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border-2); border-radius: 22px; padding: 42px 28px; text-align: center;
     }
-    @media (max-width: 760px){
-      .nav-links {
-        position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch;
-        background: rgba(10,15,22,.97); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
-        padding: 14px 22px 22px; gap: 4px; transform: translateY(-12px); opacity: 0; pointer-events: none; transition: .25s;
-      }
-      body.nav-open .nav-links { transform: none; opacity: 1; pointer-events: auto; }
-      .nav-links a { padding: 13px 14px; font-size: 1rem; }
-      .nav-links a.active::after { display: none; }
-      .nav-links a.active { background: var(--surface); color: var(--accent); }
-      .nav-cta { margin: 8px 0 0; } .nav-cta .btn { width: 100%; justify-content: center; }
-      .hamburger { display: block; }
-      .skills-grid { grid-template-columns: 1fr; }
-      section { padding: 74px 0; }
-      .contact-card { padding: 32px 20px; }
-      .profile-card { flex-direction: column; text-align: center; }
+    .contact-banner h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 800; }
+    .contact-banner p { color: var(--muted); max-width: 520px; margin: 12px auto 24px; }
+    .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .clink {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; font-weight: 500;
+      transition: border-color .2s, transform .2s;
     }
-    @media (prefers-reduced-motion: reduce){
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .badge .pulse { animation: none; }
+    .clink:hover { border-color: #c084fc; transform: translateY(-2px); }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted-2); font-size: .85rem; }
+    .foot-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 960px) {
+      .stage-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+      .left-col, .right-col { align-items: center; padding: 0; }
+      .hello-sub { max-width: 420px; margin-left: auto; margin-right: auto; }
+      .spec-list { margin-top: 24px; align-items: center; }
+      .conn-row.r1, .conn-row.r2, .conn-row.r3 { padding-left: 0; justify-content: center; }
+      .conn-rail, .conn-rail.long { width: 24px; }
+      .identity-block { margin-top: 24px; }
+      .portrait-frame { height: 380px; width: 290px; }
+      .about-layout, .proj-grid, .mini-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .pill-menu { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="nav">
-    <div class="wrap nav-inner">
-      <a href="#home" class="logo" aria-label="Yassine Dhaoui home">
-        <span class="dot">YD</span>
-        <span>Yassine Dhaoui<br><span class="sub">net · sec · infra</span></span>
-      </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#home" data-nav="home">Home</a>
-        <a href="#about" data-nav="about">About</a>
-        <a href="#experience" data-nav="experience">Experience</a>
-        <a href="#projects" data-nav="projects">Projects</a>
-        <a href="#skills" data-nav="skills">Skills</a>
-        <a href="#leadership" data-nav="leadership">Leadership</a>
-        <a href="#contact" data-nav="contact" class="nav-cta"><span class="btn btn-primary">Contact</span></a>
+  <!-- Floating Pill Navigation -->
+  <header class="topbar-nav">
+    <div class="wrap topbar-inner">
+      <a href="#home" class="brand-mark" aria-label="Yassine Dhaoui">YD</a>
+      <nav class="pill-menu" aria-label="Primary navigation">
+        <a href="#about">About Me</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="#contact" class="contact-pill">Contact Me</a>
     </div>
   </header>
 
-  <!-- ============ HERO (Server Rack Background + Terminal) ============ -->
-  <section class="hero" id="home">
-    <div class="rack-bg" aria-hidden="true">
-      <svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Rack 1 -->
-        <rect x="640" y="70" width="220" height="510" rx="10" stroke="#38bdf8" stroke-width="2" fill="#0d1722" fill-opacity="0.75"/>
-        <rect x="656" y="92" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <circle cx="674" cy="113" r="4" fill="#34d399"/><circle cx="688" cy="113" r="4" fill="#38bdf8"/><circle cx="702" cy="113" r="4" fill="#34d399"/>
-        <rect x="656" y="148" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <circle cx="674" cy="169" r="4" fill="#38bdf8"/><circle cx="688" cy="169" r="4" fill="#34d399"/><circle cx="702" cy="169" r="4" fill="#38bdf8"/>
-        <rect x="656" y="204" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <circle cx="674" cy="225" r="4" fill="#34d399"/><circle cx="688" cy="225" r="4" fill="#34d399"/>
-        <rect x="656" y="260" width="188" height="52" rx="4" stroke="#38bdf8" stroke-opacity="0.5" fill="#101b28"/>
-        <rect x="656" y="326" width="188" height="52" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <rect x="656" y="392" width="188" height="52" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <rect x="656" y="458" width="188" height="52" rx="4" stroke="#34d399" stroke-opacity="0.45" fill="#101b28"/>
-
-        <!-- Rack 2 -->
-        <rect x="895" y="70" width="220" height="510" rx="10" stroke="#34d399" stroke-opacity="0.75" stroke-width="2" fill="#0d1722" fill-opacity="0.75"/>
-        <rect x="911" y="92" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <circle cx="929" cy="113" r="4" fill="#34d399"/><circle cx="943" cy="113" r="4" fill="#38bdf8"/>
-        <rect x="911" y="148" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <circle cx="929" cy="169" r="4" fill="#38bdf8"/><circle cx="943" cy="169" r="4" fill="#34d399"/><circle cx="957" cy="169" r="4" fill="#38bdf8"/>
-        <rect x="911" y="204" width="188" height="56" rx="4" stroke="#38bdf8" stroke-opacity="0.45" fill="#101b28"/>
-        <rect x="911" y="274" width="188" height="56" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <rect x="911" y="344" width="188" height="56" rx="4" stroke="#2e3c50" fill="#121f2e"/>
-        <rect x="911" y="414" width="188" height="56" rx="4" stroke="#34d399" stroke-opacity="0.45" fill="#101b28"/>
-
-        <!-- Patch / Fiber links -->
-        <path d="M860 113 C880 113, 875 169, 895 169" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M860 169 C880 169, 875 113, 895 113" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M860 286 C880 286, 875 232, 895 232" stroke="#38bdf8" stroke-width="1.5"/>
-        <path d="M860 484 C880 484, 875 442, 895 442" stroke="#34d399" stroke-width="1.5"/>
+  <!-- Hero Section -->
+  <section class="hero-stage" id="home">
+    <div class="waves-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-80 560 C 180 420, 420 710, 740 530 C 1020 370, 1220 510, 1520 330" stroke="url(#w1)" stroke-width="2.2" opacity="0.65"/>
+        <path d="M-80 610 C 210 470, 460 740, 770 565 C 1050 405, 1240 540, 1520 375" stroke="url(#w2)" stroke-width="1.6" opacity="0.5"/>
+        <path d="M420 120 C 710 260, 960 60, 1500 220" stroke="url(#w2)" stroke-width="1.8" opacity="0.45"/>
+        <defs>
+          <linearGradient id="w1" x1="0" y1="0" x2="1440" y2="820" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7c3aed"/>
+            <stop offset="55%" stop-color="#d946ef"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+          <linearGradient id="w2" x1="1440" y1="0" x2="0" y2="820" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="50%" stop-color="#c026d3"/>
+            <stop offset="100%" stop-color="#6d28d9"/>
+          </linearGradient>
+        </defs>
       </svg>
     </div>
-    <div class="grid-overlay"></div>
-    <div class="wrap hero-inner">
-      <div>
-        <span class="badge reveal"><span class="pulse"></span> Open to end-of-studies internship (PFE)</span>
-        <h1 class="reveal d1">Yassine Dhaoui</h1>
-        <div class="role reveal d2">3rd-Year Network &amp; Systems Engineering Student — <span class="hl">Networks &amp; Infrastructure Security</span> (ISSAT Gafsa)</div>
-        <p class="lead reveal d2">
-          I design and secure enterprise network infrastructure — from multi-site MPLS WANs and perimeter
-          firewalls to virtualized labs and Infrastructure as Code. Rigorous, hands-on, and deployment-focused.
-        </p>
-        <div class="hero-actions reveal d3">
-          <a href="cv%20yassine%20dhaoui.pdf" class="btn btn-primary" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Download CV
-          </a>
-          <a href="#about" class="btn btn-ghost">About &amp; Profile</a>
-          <a href="#projects" class="btn btn-ghost">View Projects</a>
-        </div>
-        <div class="social-row reveal d3">
-          <span class="lbl">Connect</span>
-          <a class="soc-btn" href="https://linkedin.com/in/yassine-dhaoui-b67a02321/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn profile">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 102.5 6 2.5 2.5 0 004.98 3.5zM3 8.98h4V21H3zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3 0-2.96-1.8-2.96s-2.08 1.4-2.08 2.86V21H9z"/></svg>
-          </a>
-          <a class="soc-btn" href="https://github.com/Yassinedhaoui" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub profile">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
-          </a>
-          <a class="soc-btn" href="mailto:dhaoui.yassine@outlook.com" title="Email" aria-label="Send email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <button class="soc-btn copy-btn" type="button" data-email="dhaoui.yassine@outlook.com" title="Copy email address" aria-label="Copy email address">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-        <div class="hero-meta reveal d4">
-          <div class="item"><div class="k">Focus</div><div class="v">WAN · Firewalls · IaC</div></div>
-          <div class="item"><div class="k">Based in</div><div class="v">Tunis, Tunisia</div></div>
-          <div class="item"><div class="k">Status</div><div class="v">Student Engineer</div></div>
-        </div>
-      </div>
 
-      <div class="reveal d2">
-        <div class="hero-card">
-          <div class="topbar"><i></i><i></i><i></i><span class="title">yassine@lab — secure-wan</span></div>
-          <div class="term">
-<span class="host">yd@coresw</span>:<span class="cmd">~</span>$ configure <span class="flag">--site</span> wan-core<br>
-<span class="cmt"># MPLS L3VPN backbone (3x Cisco PE)</span><br>
-<span class="ok">✓</span> OSPF underlay + LDP labels up<br>
-<span class="ok">✓</span> VRF / RD / RT provisioned<br>
-<span class="ok">✓</span> MP-iBGP VPNv4 peering established<br>
-<span class="host">yd@fw</span>:<span class="cmd">~</span>$ secure <span class="flag">--mode</span> perimeter<br>
-<span class="ok">✓</span> LAN/DMZ segmentation · NAT · filtering<br>
-<span class="host">yd@iac</span>:<span class="cmd">~</span>$ terraform apply<br>
-<span class="ok">✓</span> VPC · subnets · IGW · SGs → LocalStack<br>
-<span class="cmt"># end-to-end connectivity: PASS</span>
+    <div class="wrap">
+      <div class="stage-grid">
+        <!-- Left -->
+        <div class="left-col">
+          <div>
+            <h1 class="hello-title">Hello,</h1>
+            <p class="hello-sub">
+              Delivering resilient, secure network infrastructures to turn enterprise architecture into reality.
+            </p>
           </div>
-          <div class="skillbars" id="heroBars">
-            <div class="sb"><div class="lab"><span>Routing &amp; MPLS</span><span>90%</span></div><div class="track"><div class="fill" data-w="90%"></div></div></div>
-            <div class="sb"><div class="lab"><span>Network Security</span><span>85%</span></div><div class="track"><div class="fill" data-w="85%"></div></div></div>
-            <div class="sb"><div class="lab"><span>Virtualization</span><span>80%</span></div><div class="track"><div class="fill" data-w="80%"></div></div></div>
-            <div class="sb"><div class="lab"><span>Infrastructure as Code</span><span>72%</span></div><div class="track"><div class="fill" data-w="72%"></div></div></div>
+
+          <ul class="spec-list">
+            <li class="spec-item">
+              <span>Network &amp; WAN</span>
+              <span class="spec-line"><span class="dot-pt"></span><span class="seg-1"></span><span class="seg-2"></span></span>
+            </li>
+            <li class="spec-item">
+              <span>Security &amp; Firewalls</span>
+              <span class="spec-line"><span class="dot-pt"></span><span class="seg-1"></span><span class="seg-2"></span></span>
+            </li>
+            <li class="spec-item">
+              <span>Virtualization &amp; IaC</span>
+              <span class="spec-line"><span class="dot-pt"></span><span class="seg-1"></span><span class="seg-2"></span></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Center Portrait -->
+        <div class="center-portrait">
+          <div class="portrait-frame">
+            <div class="portrait-fallback">YD</div>
+            <img class="portrait-img" src="yassine.png" alt="Yassine Dhaoui" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <!-- Right Connectors + Name -->
+        <div class="right-col">
+          <div class="connectors">
+            <div class="conn-row r1">
+              <span class="conn-rail"></span>
+              <a class="soc-diamond-btn" href="https://github.com/Yassinedhaoui" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+              </a>
+              <span class="conn-rail long"></span>
+            </div>
+
+            <div class="conn-row r2">
+              <a class="soc-diamond-btn" href="https://linkedin.com/in/yassine-dhaoui-b67a02321/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 102.5 6 2.5 2.5 0 004.98 3.5zM3 8.98h4V21H3zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3 0-2.96-1.8-2.96s-2.08 1.4-2.08 2.86V21H9z"/></svg>
+              </a>
+              <span class="conn-rail long"></span>
+            </div>
+
+            <div class="conn-row r3">
+              <a class="soc-diamond-btn" href="mailto:dhaoui.yassine@outlook.com" title="Email" aria-label="Send email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <span class="conn-rail long"></span>
+            </div>
+          </div>
+
+          <div class="identity-block">
+            <div class="iam">I am</div>
+            <div class="fullname">Yassine<br>Dhaoui</div>
+            <div class="role-note">Networks &amp; Infrastructure Security · ISSAT Gafsa</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ ABOUT + PHOTO ============ -->
+  <!-- About Section -->
   <section id="about">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Profile</span>
-        <h2 class="section-title">About me</h2>
-      </div>
-      <div class="about-grid">
-        <div class="reveal d1">
+      <span class="sec-tag">Profile</span>
+      <h2 class="sec-title">About Me</h2>
+      <p class="sec-sub">3rd-year Network &amp; Systems Engineering student specializing in Networks &amp; Infrastructure Security.</p>
+
+      <div class="about-layout">
+        <div class="about-text">
           <p>
-            I'm a <strong>3rd-year Computer Systems Engineering student</strong> at
-            <strong>ISSAT Gafsa</strong>, specializing in <strong>Networks &amp; Infrastructure Security</strong>.
-            I'm passionate about network administration and building resilient, secure infrastructure.
+            I am a <strong>3rd-year Computer Systems Engineering student</strong> at <strong>ISSAT Gafsa</strong>,
+            focused on network administration, perimeter protection, virtualization, and reproducible lab infrastructure.
           </p>
           <p>
-            Through two practical internships — at <strong>Hôpital FSI</strong> and <strong>Next Step</strong> — I've
-            configured <strong>Cisco routing (OSPF, MPLS L3VPN, MP-BGP)</strong>, hardened perimeters with
-            <strong>pfSense</strong> (NAT, filtering, DMZ), and administered <strong>Windows/Linux</strong> systems.
-            I'm meticulous and responsive, and I'm currently seeking an
-            <strong>end-of-studies internship (PFE)</strong>.
+            Through practical experience at <strong>Next Step</strong> and <strong>Hôpital FSI</strong>, I have worked on
+            multi-site MPLS L3VPN simulations, pfSense firewall segmentation, VLANs, structured cabling, and system
+            maintenance. I am currently looking for an <strong>end-of-studies internship (PFE)</strong>.
           </p>
-          <div class="facts">
-            <div class="fact"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18" stroke-linecap="round"/></svg></div><h4>Networks &amp; WAN</h4><p>LAN/WAN, MPLS L3VPN, OSPF, MP-BGP, VLANs</p></div>
-            <div class="fact"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" stroke-linejoin="round"/></svg></div><h4>Security</h4><p>pfSense, FortiGate, NAT, DMZ, endpoint protection</p></div>
-            <div class="fact"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2" stroke-linecap="round"/></svg></div><h4>Virtualization</h4><p>VMware, ESXi/vSphere, Docker, Linux/Windows</p></div>
-            <div class="fact"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg></div><h4>Infrastructure as Code</h4><p>Terraform, LocalStack, cloud network foundations</p></div>
+
+          <div class="mini-cards">
+            <div class="mcard">
+              <h4>Routing &amp; WAN</h4>
+              <p>OSPF, MP-iBGP VPNv4, MPLS L3VPN, VLANs, Cisco IOS, GNS3.</p>
+            </div>
+            <div class="mcard">
+              <h4>Perimeter &amp; Systems</h4>
+              <p>pfSense, FortiGate, NAT, DMZ, Windows Server, Active Directory, Linux.</p>
+            </div>
+            <div class="mcard">
+              <h4>Virtualization</h4>
+              <p>VMware Workstation Pro, ESXi, vSphere, Docker.</p>
+            </div>
+            <div class="mcard">
+              <h4>Infrastructure as Code</h4>
+              <p>Terraform, LocalStack, VPCs, subnets, route tables, security groups.</p>
+            </div>
           </div>
         </div>
-        <div class="about-side reveal d2">
-          <div class="profile-card">
-            <div class="avatar-wrap">
-              <div class="avatar-fallback">YD</div>
-              <img class="avatar-img" src="yassine.png" alt="Yassine Dhaoui" onerror="this.style.opacity=0" />
-            </div>
-            <div class="profile-meta">
-              <span class="p-tag">ISSAT Gafsa · Tunisia</span>
-              <h3>Yassine Dhaoui</h3>
-              <p>Networks &amp; Infrastructure Security engineering student focused on routing, firewalls, virtualization, and IaC.</p>
-            </div>
+
+        <div class="info-panel">
+          <div class="info-row-item">
+            <div class="k">Education</div>
+            <div class="v">Engineering Degree — Networks &amp; Systems</div>
+            <div class="s">ISSAT Gafsa · 2024 – 2027</div>
           </div>
-          <div class="skill-box">
-            <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 4 2 10l10 6 10-6z" stroke-linejoin="round"/><path d="M6 12v5c3 2 9 2 12 0v-5" stroke-linecap="round"/></svg></span>Education</h3>
-            <div style="display:grid;gap:14px">
-              <div><div style="font-weight:600">Engineering Degree — Networks &amp; Systems</div>
-                <div style="color:var(--muted);font-size:.88rem">ISSAT Gafsa · 2024 – 2027</div></div>
-              <div><div style="font-weight:600">Baccalauréat — Computer Science section</div>
-                <div style="color:var(--muted);font-size:.88rem">Lycée Abou Loubaba, Gabès · 2023 – 2024</div></div>
-            </div>
+          <div class="info-row-item">
+            <div class="k">Curriculum Vitae</div>
+            <div class="v"><a href="cv%20yassine%20dhaoui.pdf" download style="color:#d8b4fe;text-decoration:underline;">Download CV (PDF)</a></div>
+            <div class="s">cv yassine dhaoui.pdf</div>
           </div>
-          <div class="skill-box">
-            <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" stroke-linecap="round"/></svg></span>Languages</h3>
-            <div class="lang-row">
-              <div class="lang-pill">Arabic<small>Native — Courant</small></div>
-              <div class="lang-pill">French<small>Intermediate</small></div>
-              <div class="lang-pill">English<small>Intermediate</small></div>
-            </div>
+          <div class="info-row-item">
+            <div class="k">Languages</div>
+            <div class="v">Arabic · French · English</div>
+            <div class="s">Based in Tunisia</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" style="background:var(--bg-2)">
+  <!-- Experience Section -->
+  <section id="experience" style="background: var(--bg-2);">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Career</span>
-        <h2 class="section-title">Experience</h2>
-        <p class="section-sub">Hands-on internships in enterprise networking and systems maintenance.</p>
-      </div>
-      <div class="timeline">
-        <div class="tl-item reveal">
-          <div class="meta">
-            <span class="role">Network &amp; Security Intern</span>
-            <span class="org">· Next Step</span>
-            <span class="date">Aug 2026</span>
+      <span class="sec-tag">Career</span>
+      <h2 class="sec-title">Experience</h2>
+
+      <div class="exp-list">
+        <article class="exp-card">
+          <div class="exp-top">
+            <div><span class="exp-role">Network &amp; Security Intern</span> <span class="exp-org">· Next Step</span></div>
+            <span class="exp-date">Aug 2026</span>
           </div>
-          <div class="loc">Charguia I, Tunis · Service-provider MPLS WAN simulation</div>
-          <ul class="pts">
-            <li>Designed and simulated a secure multi-site WAN in GNS3 linking 1 datacenter and 3 agencies (Tunis, Mahdia, Djerba).</li>
-            <li>Built an MPLS L3VPN backbone with 3 Cisco IOS PE routers: OSPF underlay, LDP, VRFs with RD/RT, MP-iBGP VPNv4.</li>
-            <li>Implemented PE-CE OSPF routing and a 4-site addressing plan.</li>
-            <li>Secured each site with pfSense — LAN/DMZ segmentation, filtering rules, and NAT.</li>
-            <li>Validated end-to-end connectivity and LAN isolation; troubleshot private-network blocks on the pfSense WAN interface.</li>
+          <div class="exp-loc">Charguia I, Tunis · Multi-site MPLS WAN simulation</div>
+          <ul class="exp-bullets">
+            <li>Simulated a 4-site WAN in GNS3 (1 datacenter and Tunis, Mahdia, Djerba agencies) over a 3-PE Cisco IOS MPLS L3VPN core.</li>
+            <li>Configured OSPF underlay, LDP label distribution, VRFs (RD/RT), MP-iBGP VPNv4 peering, and PE-CE OSPF.</li>
+            <li>Set up pfSense firewalls for LAN/DMZ segmentation, filtering rules, and NAT, troubleshooting WAN private-network blocks.</li>
           </ul>
-        </div>
-        <div class="tl-item reveal">
-          <div class="meta">
-            <span class="role">Network &amp; Systems Maintenance Intern</span>
-            <span class="org">· Hôpital FSI</span>
-            <span class="date">Jul 2025</span>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-top">
+            <div><span class="exp-role">Network &amp; Systems Maintenance Intern</span> <span class="exp-org">· Hôpital FSI</span></div>
+            <span class="exp-date">Jul 2025</span>
           </div>
-          <div class="loc">La Marsa · IT infrastructure maintenance</div>
-          <ul class="pts">
-            <li>Preventive and corrective maintenance of computers, printers, and network equipment.</li>
-            <li>Installed, configured, and updated essential software (Kaspersky endpoint security, ERP systems).</li>
-            <li>Network configuration: IP addressing, VLANs, and structured cabling.</li>
-            <li>Remote administration and network diagnostics with VNC Viewer and IPScan.</li>
-            <li>Strengthened troubleshooting, IT security, and teamwork skills in a professional environment.</li>
+          <div class="exp-loc">La Marsa · IT &amp; network maintenance</div>
+          <ul class="exp-bullets">
+            <li>Performed preventive and corrective maintenance on workstations, printers, and network hardware.</li>
+            <li>Configured IP addressing, VLANs, and cabling, and deployed Kaspersky endpoint security and ERP software.</li>
+            <li>Handled remote diagnostics and administration using VNC Viewer and IPScan.</li>
           </ul>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ PROJECTS ============ -->
+  <!-- Projects Section -->
   <section id="projects">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Portfolio</span>
-        <h2 class="section-title">Projects &amp; Labs</h2>
-        <p class="section-sub">Filter by domain and open any card for the full architecture breakdown, tech stack, and verification steps.</p>
-      </div>
+      <span class="sec-tag">Portfolio</span>
+      <h2 class="sec-title">Selected Projects &amp; Labs</h2>
 
-      <div class="filters reveal d1" id="filters">
-        <button class="filter-tab active" data-filter="all">All</button>
-        <button class="filter-tab" data-filter="Networking & WAN">Networking &amp; WAN</button>
-        <button class="filter-tab" data-filter="Security & Firewalls">Security &amp; Firewalls</button>
-        <button class="filter-tab" data-filter="Cloud & IaC">Cloud &amp; IaC</button>
-        <button class="filter-tab" data-filter="Systems & Virtualization">Systems &amp; Virtualization</button>
-      </div>
+      <div class="proj-grid">
+        <article class="proj-box">
+          <div>
+            <h3>Multi-Site Enterprise WAN &amp; Firewall Lab</h3>
+            <p>Interconnected a datacenter and three branches in GNS3 using Cisco MPLS L3VPN, MP-iBGP VPNv4, and pfSense edge segmentation.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">GNS3</span><span class="tag">MPLS L3VPN</span><span class="tag">MP-BGP</span><span class="tag">pfSense</span>
+          </div>
+        </article>
 
-      <div class="proj-grid" id="projectGrid"><!-- rendered by JS --></div>
+        <article class="proj-box">
+          <div>
+            <h3>Cloud Network Infrastructure-as-Code</h3>
+            <p>Provisioned VPCs, public/private subnets, route tables, internet gateways, and security groups locally with Terraform and LocalStack.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Terraform</span><span class="tag">LocalStack</span><span class="tag">VPC</span><span class="tag">Security Groups</span>
+          </div>
+        </article>
+
+        <article class="proj-box">
+          <div>
+            <h3>Virtualization &amp; Systems Environments</h3>
+            <p>Built multi-VM labs on VMware Workstation Pro, ESXi, and vSphere with Docker, Ubuntu, Kali Linux, and Windows Server.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">VMware</span><span class="tag">ESXi / vSphere</span><span class="tag">Docker</span><span class="tag">Windows Server</span>
+          </div>
+        </article>
+
+        <article class="proj-box">
+          <div>
+            <h3>Hospital Infrastructure &amp; Endpoint Operations</h3>
+            <p>Supported endpoint reliability, VLANs, structured cabling, Kaspersky deployment, and remote diagnostics at Hôpital FSI.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">VLANs</span><span class="tag">Kaspersky</span><span class="tag">VNC Viewer</span><span class="tag">IPScan</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" style="background:var(--bg-2)">
+  <!-- Contact Section -->
+  <section id="contact" style="background: var(--bg-2);">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Toolkit</span>
-        <h2 class="section-title">Technical Skills</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-box reveal d1">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18" stroke-linecap="round"/></svg></span>Networking</h3>
-          <div class="skill-tags">
-            <span class="chip">IPv4 / IPv6</span><span class="chip">DNS · DHCP</span><span class="chip">Wi-Fi · Ethernet</span>
-            <span class="chip">TCP/IP</span><span class="chip">LAN / WAN</span><span class="chip">OSPF</span><span class="chip">RIP</span>
-            <span class="chip">MP-BGP</span><span class="chip">MPLS L3VPN</span><span class="chip">VLAN · STP</span><span class="chip">Cisco</span>
-          </div>
-        </div>
-        <div class="skill-box reveal d1">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" stroke-linejoin="round"/></svg></span>System Administration</h3>
-          <div class="skill-tags">
-            <span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">Group Policy</span>
-            <span class="chip">pfSense</span><span class="chip">FortiGate</span><span class="chip">Windows Troubleshooting</span>
-          </div>
-        </div>
-        <div class="skill-box reveal d2">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8" stroke-linecap="round"/></svg></span>Tools &amp; OS</h3>
-          <div class="skill-tags">
-            <span class="chip">GNS3</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span>
-            <span class="chip">VMware · vSphere</span><span class="chip">Ubuntu</span><span class="chip">Kali Linux</span><span class="chip">Windows Server</span>
-          </div>
-        </div>
-        <div class="skill-box reveal d2">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Programming</h3>
-          <div class="skill-tags">
-            <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C#</span>
-          </div>
-        </div>
-        <div class="skill-box reveal d3">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke-linecap="round"/></svg></span>Databases</h3>
-          <div class="skill-tags">
-            <span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Oracle SQL</span><span class="chip">SQLite</span>
-          </div>
-        </div>
-        <div class="skill-box reveal d3">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg></span>Infrastructure as Code</h3>
-          <div class="skill-tags">
-            <span class="chip">Terraform</span><span class="chip">LocalStack</span><span class="chip">VPC · Subnets</span>
-            <span class="chip">Route Tables</span><span class="chip">IGW</span><span class="chip">Security Groups</span>
-          </div>
+      <div class="contact-banner">
+        <h2>Get in Touch</h2>
+        <p>Available for end-of-studies internship (PFE) opportunities in networks and infrastructure security.</p>
+        <div class="contact-links">
+          <a class="clink" href="mailto:dhaoui.yassine@outlook.com">dhaoui.yassine@outlook.com</a>
+          <a class="clink" href="https://linkedin.com/in/yassine-dhaoui-b67a02321/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="clink" href="https://github.com/Yassinedhaoui" target="_blank" rel="noopener">GitHub</a>
+          <a class="clink" href="cv%20yassine%20dhaoui.pdf" download>Download CV</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ LEADERSHIP ============ -->
-  <section id="leadership">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Beyond the Lab</span>
-        <h2 class="section-title">Leadership &amp; Extracurriculars</h2>
-      </div>
-      <div class="lead-grid">
-        <div class="lead-card reveal d1">
-          <span class="lc-badge">since Oct 2026</span>
-          <h3>Events &amp; Activities Manager</h3>
-          <div class="org">Club ARSII</div>
-          <p>Organizing technical events and activities that grow the student engineering community and bridge theory with hands-on practice.</p>
-        </div>
-        <div class="lead-card reveal d2">
-          <span class="lc-badge">2025 – 2026</span>
-          <h3>Secretary General</h3>
-          <div class="org">Club Technologie Power · Responsable Secteur Général</div>
-          <p>Led club operations and coordination as Secretary General, driving organization, planning, and execution of association activities.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" style="background:var(--bg-2)">
-    <div class="wrap">
-      <div class="contact-card reveal">
-        <h2>Let's build secure infrastructure</h2>
-        <p>Looking for a motivated network &amp; infrastructure security engineer for an internship or junior role? Reach out — I'm ready to contribute.</p>
-        <div class="copy-row">
-          <span class="email" id="emailText">dhaoui.yassine@outlook.com</span>
-          <button class="copy-btn" id="copyBtn" data-email="dhaoui.yassine@outlook.com" aria-label="Copy email address">
-            <svg id="copyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10" stroke-linecap="round"/></svg>
-            <span id="copyLabel">Copy</span>
-          </button>
-        </div>
-        <div class="socials">
-          <a href="mailto:dhaoui.yassine@outlook.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg> Email
-          </a>
-          <a href="https://linkedin.com/in/yassine-dhaoui-b67a02321/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 102.5 6 2.5 2.5 0 004.98 3.5zM3 8.98h4V21H3zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3 0-2.96-1.8-2.96s-2.08 1.4-2.08 2.86V21H9z"/></svg> LinkedIn
-          </a>
-          <a href="https://github.com/Yassinedhaoui" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg> GitHub
-          </a>
-          <a href="tel:+21629781481">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z" stroke-linecap="round" stroke-linejoin="round"/></svg> +216 29 781 481
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
   <footer>
-    <div class="wrap foot-inner">
-      <div>© <span id="year"></span> Yassine Dhaoui · Network &amp; Infrastructure Security Engineer</div>
-      <div>Built with vanilla HTML, CSS &amp; JS · <a href="https://yassinedhaoui.github.io/" target="_blank" rel="noopener">yassinedhaoui.github.io</a></div>
+    <div class="wrap foot-flex">
+      <div>© <span id="year"></span> Yassine Dhaoui</div>
+      <div>yassinedhaoui.github.io</div>
     </div>
   </footer>
 
-  <!-- ============ MODAL ============ -->
-  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal" id="modal">
-      <div class="modal-head">
-        <div class="mh-icon" id="modalIcon"></div>
-        <div>
-          <h3 id="modalTitle"></h3>
-          <div class="mh-sub" id="modalSub"></div>
-        </div>
-        <button class="modal-close" id="modalClose" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
   <script>
-  (function () {
-    "use strict";
-
-    /* ---------- Nav: scrolled state + mobile toggle ---------- */
-    const nav = document.getElementById('nav');
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 12);
-    }, { passive: true });
-
-    function closeNav() {
-      document.body.classList.remove('nav-open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    }
-    hamburger.addEventListener('click', () => {
-      const open = document.body.classList.toggle('nav-open');
-      hamburger.setAttribute('aria-expanded', String(open));
-    });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
-
-    /* ---------- Active nav link on scroll ---------- */
-    const sections = ['home','about','experience','projects','skills','leadership','contact']
-      .map(id => document.getElementById(id)).filter(Boolean);
-    const navMap = {};
-    navLinks.querySelectorAll('a[data-nav]').forEach(a => { navMap[a.dataset.nav] = a; });
-
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          Object.values(navMap).forEach(a => a.classList.remove('active'));
-          const link = navMap[e.target.id];
-          if (link) link.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    sections.forEach(s => navObserver.observe(s));
-
-    /* ---------- Reveal on scroll ---------- */
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          if (e.target.id === 'heroBars' || (e.target.querySelector && e.target.querySelector('.fill'))) {
-            e.target.querySelectorAll('.fill').forEach(f => { f.style.width = f.dataset.w; });
-          }
-          revealObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    const heroBars = document.getElementById('heroBars');
-    if (heroBars) revealObserver.observe(heroBars);
-
-    /* ---------- Copy email (works for every .copy-btn) ---------- */
-    const emailEl = document.getElementById('emailText');
-    const emailFallback = (emailEl ? emailEl.textContent : 'dhaoui.yassine@outlook.com').trim();
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const email = (btn.dataset.email || emailFallback).trim();
-        let ok = false;
-        try {
-          await navigator.clipboard.writeText(email);
-          ok = true;
-        } catch (_) {
-          const ta = document.createElement('textarea');
-          ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-          document.body.removeChild(ta);
-        }
-        if (ok) {
-          btn.classList.add('copied');
-          const label = btn.querySelector('#copyLabel');
-          if (label) label.textContent = 'Copied!';
-          setTimeout(() => { btn.classList.remove('copied'); if (label) label.textContent = 'Copy'; }, 2000);
-        }
-      });
-    });
-
-    /* ---------- Project data ---------- */
-    const ICONS = {
-      wan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" stroke-linecap="round"/></svg>',
-      shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" stroke-linejoin="round"/></svg>',
-      cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.3A3.5 3.5 0 0117 18H7z" stroke-linejoin="round"/></svg>',
-      server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01" stroke-linecap="round"/></svg>',
-      ad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2" stroke-linecap="round"/></svg>'
-    };
-
-    const projects = [
-      {
-        id: 'wan-mpls',
-        icon: 'wan',
-        title: 'Multi-Site Enterprise WAN & Firewall Architecture',
-        cats: ['Networking & WAN', 'Security & Firewalls'],
-        tags: ['GNS3', 'Cisco IOS', 'MPLS L3VPN', 'OSPF', 'MP-BGP', 'pfSense'],
-        sub: 'Next Step · Internship · Aug 2026',
-        problem: 'A distributed organization needed a secure, scalable way to interconnect a datacenter and three branch offices (Tunis, Mahdia, Djerba) over a service-provider-style MPLS backbone, with per-site network segmentation and perimeter security.',
-        architecture: 'Simulated the full topology in GNS3: 1 datacenter + 3 agencies connected through a 3-router Cisco IOS PE core. An OSPF underlay provides the IGP and LDP distributes labels; each site is isolated in its own VRF (RD/RT) and VPN routes are exchanged via MP-iBGP VPNv4. PE-CE routing uses OSPF with a structured 4-site addressing plan. A pfSense firewall sits at every site edge for LAN/DMZ segmentation, filtering, and NAT.',
-        key: [
-          'OSPF underlay + LDP label distribution across the MPLS core',
-          'VRF isolation with Route Distinguishers / Route Targets',
-          'MP-iBGP VPNv4 peering for inter-site route propagation',
-          'PE-CE OSPF and a consistent 4-site IP addressing plan',
-          'pfSense LAN/DMZ segmentation, filtering rules, and NAT',
-          'Troubleshot private-network blocks on the pfSense WAN interface'
-        ],
-        tech: ['GNS3', 'Cisco IOS', 'MPLS L3VPN', 'OSPF', 'LDP', 'MP-BGP / VPNv4', 'VRF', 'pfSense'],
-        verify: 'Validated with end-to-end connectivity tests across all four sites and confirmed LAN isolation between VRFs. Core protocols (OSPF, LDP, MP-BGP) verified in up/established state.',
-        github: 'https://github.com/Yassinedhaoui'
-      },
-      {
-        id: 'hospital',
-        icon: 'server',
-        title: 'Hospital Network Maintenance & Systems Administration',
-        cats: ['Networking & WAN', 'Security & Firewalls'],
-        tags: ['VLAN', 'IP Addressing', 'Kaspersky', 'VNC', 'Cabling'],
-        sub: 'Hôpital FSI · Internship · Jul 2025',
-        problem: 'The hospital required reliable day-to-day IT operations — healthy endpoints and printers, a documented and stable network, and a hardened, remotely manageable environment for clinical staff.',
-        architecture: 'Combined preventive and corrective maintenance of computers, printers, and network equipment with software deployment (Kaspersky endpoint security, ERP systems). Network work covered IP addressing, VLANs, and structured cabling; remote administration and diagnostics used VNC Viewer and IPScan.',
-        key: [
-          'Preventive & corrective maintenance of endpoints and printers',
-          'Deployment and updating of Kaspersky and ERP software',
-          'IP addressing, VLAN configuration, and structured cabling',
-          'Remote administration & diagnostics via VNC Viewer and IPScan'
-        ],
-        tech: ['Kaspersky', 'VNC Viewer', 'IPScan', 'VLANs', 'Structured Cabling', 'ERP'],
-        verify: 'Stabilized endpoint and printer operation across the site, documented network addressing, and established reliable remote diagnostics for the IT team.',
-        github: 'https://github.com/Yassinedhaoui'
-      },
-      {
-        id: 'iac',
-        icon: 'cloud',
-        title: 'Cloud Network Infrastructure-as-Code Lab',
-        cats: ['Cloud & IaC'],
-        tags: ['Terraform', 'LocalStack', 'VPC', 'AWS-style', 'Networking'],
-        sub: 'Personal Lab · Terraform + LocalStack',
-        problem: 'Provisioning repeatable, version-controlled AWS-style network foundations is usually tied to cloud cost and accounts. The goal was to practice cloud network design locally and reproducibly.',
-        architecture: 'Uses Terraform against LocalStack to emulate AWS: a VPC with public and private subnets, route tables, an internet gateway, and security groups — all defined as code and applied or destroyed on demand. The same codebase maps cleanly to real AWS when needed.',
-        key: [
-          'VPC with public/private subnet segmentation',
-          'Route tables and an internet gateway for egress',
-          'Security groups as stateful, code-defined firewalls',
-          'Fully reproducible plan → apply → destroy lifecycle'
-        ],
-        tech: ['Terraform', 'LocalStack', 'VPC', 'Subnets', 'Route Tables', 'Internet Gateway', 'Security Groups'],
-        verify: '`terraform plan` and `terraform apply` create the resources inside LocalStack; `terraform destroy` tears them down cleanly with no drift.',
-        github: 'https://github.com/Yassinedhaoui'
-      },
-      {
-        id: 'virt',
-        icon: 'server',
-        title: 'Virtualization & Systems Lab Environments',
-        cats: ['Systems & Virtualization'],
-        tags: ['VMware', 'ESXi', 'vSphere', 'Docker', 'Linux', 'Windows Server'],
-        sub: 'Personal Lab · Virtualization & Systems',
-        problem: 'Networking and security practice needs isolated, reproducible lab environments that mirror real enterprise stacks without risking production.',
-        architecture: 'Builds multi-VM labs on VMware Workstation Pro / ESXi / vSphere, with Docker for lightweight services. Mixes Linux (Ubuntu/Kali) and Windows Server guests, plus databases (MySQL, Oracle SQL), and scripting in Python, Java, and C# to automate setup and testing.',
-        key: [
-          'Hypervisor stacks: VMware Workstation Pro, ESXi, vSphere',
-          'Containerized services with Docker',
-          'Linux (Ubuntu/Kali) and Windows Server guest VMs',
-          'Databases (MySQL, Oracle SQL) and automation scripting'
-        ],
-        tech: ['VMware', 'ESXi', 'vSphere', 'Docker', 'Ubuntu', 'Kali Linux', 'Windows Server', 'MySQL', 'Oracle SQL', 'Python', 'Java', 'C#'],
-        verify: 'Multi-VM labs boot and network together reproducibly; containers run services consistently across rebuilds.',
-        github: 'https://github.com/Yassinedhaoui'
-      },
-      {
-        id: 'ad',
-        icon: 'ad',
-        title: 'Enterprise AD & System Hardening Lab',
-        cats: ['Security & Firewalls', 'Systems & Virtualization'],
-        tags: ['Active Directory', 'GPO', 'DNS', 'DHCP', 'Windows Server'],
-        sub: 'Personal Lab · Windows Server Administration',
-        problem: 'Enterprise environments depend on centralized identity and policy. The lab exercises directory services, name resolution, and group-based hardening on Windows Server.',
-        architecture: 'A Windows Server domain with Active Directory, DNS, and DHCP, managed through Group Policy for centralized configuration and security baselines. Paired with endpoint troubleshooting and firewall (pfSense / FortiGate) integration at the network edge.',
-        key: [
-          'Active Directory domain design and user/group management',
-          'DNS & DHCP services with Windows Server',
-          'Group Policy for centralized configuration and hardening',
-          'Integration with perimeter firewalls (pfSense, FortiGate)'
-        ],
-        tech: ['Windows Server', 'Active Directory', 'Group Policy', 'DNS', 'DHCP', 'pfSense', 'FortiGate'],
-        verify: 'Domain join, policy application, and name/IP services validated across lab clients; edge firewall rules confirmed for segmented traffic.',
-        github: 'https://github.com/Yassinedhaoui'
-      }
-    ];
-
-    /* ---------- Render project cards ---------- */
-    const grid = document.getElementById('projectGrid');
-    const fieldIcon = {
-      problem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01" stroke-linecap="round"/></svg>',
-      arch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01" stroke-linecap="round"/></svg>',
-      key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      tech: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      verify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    };
-
-    function cardHTML(p) {
-      const catChips = p.cats.map(c => '<span class="chip cat">' + c + '</span>').join('');
-      const tagChips = p.tags.map(t => '<span class="chip">' + t + '</span>').join('');
-      return (
-        '<article class="proj-card reveal" data-id="' + p.id + '" tabindex="0" role="button" aria-label="Open details for ' + p.title + '">' +
-          '<div class="pc-top"><div class="pc-icon">' + ICONS[p.icon] + '</div></div>' +
-          '<h3>' + p.title + '</h3>' +
-          '<p class="pc-desc">' + p.problem + '</p>' +
-          '<div class="pc-tags">' + catChips + tagChips + '</div>' +
-          '<div class="pc-foot"><span>View architecture</span><span class="arrow">→</span></div>' +
-        '</article>'
-      );
-    }
-
-    function render(list) {
-      if (!list.length) {
-        grid.innerHTML = '<div class="proj-empty">No projects match this filter yet.</div>';
-        return;
-      }
-      grid.innerHTML = list.map(cardHTML).join('');
-      grid.querySelectorAll('.proj-card').forEach(c => {
-        const open = () => openModal(c.dataset.id);
-        c.addEventListener('click', open);
-        c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-      });
-      grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    }
-
-    /* ---------- Filtering ---------- */
-    const filterBtns = document.querySelectorAll('.filter-tab');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        const list = f === 'all' ? projects : projects.filter(p => p.cats.includes(f));
-        render(list);
-      });
-    });
-    render(projects);
-
-    /* ---------- Modal ---------- */
-    const overlay = document.getElementById('modalOverlay');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalSub = document.getElementById('modalSub');
-    const modalIcon = document.getElementById('modalIcon');
-    const modalBody = document.getElementById('modalBody');
-    const modalClose = document.getElementById('modalClose');
-    let lastFocused = null;
-
-    function openModal(id) {
-      const p = projects.find(x => x.id === id);
-      if (!p) return;
-      lastFocused = document.activeElement;
-      modalIcon.innerHTML = ICONS[p.icon];
-      modalTitle.textContent = p.title;
-      modalSub.textContent = p.sub;
-      const catChips = p.cats.map(c => '<span class="chip cat">' + c + '</span>').join('');
-      const tagChips = p.tags.map(t => '<span class="chip">' + t + '</span>').join('');
-      modalBody.innerHTML =
-        '<div class="modal-tags">' + catChips + tagChips + '</div>' +
-        '<div class="mfield"><h4>' + fieldIcon.problem + ' Problem</h4><p>' + p.problem + '</p></div>' +
-        '<div class="mfield"><h4>' + fieldIcon.arch + ' Architecture</h4><p>' + p.architecture + '</p></div>' +
-        '<div class="mfield"><h4>' + fieldIcon.key + ' Key Implementations</h4><ul>' + p.key.map(k => '<li>' + k + '</li>').join('') + '</ul></div>' +
-        '<div class="mfield"><h4>' + fieldIcon.tech + ' Tech Stack</h4><div class="tech">' + p.tech.map(t => '<span class="chip">' + t + '</span>').join('') + '</div></div>' +
-        '<div class="mfield"><h4>' + fieldIcon.verify + ' Verification</h4><p>' + p.verify + '</p></div>' +
-        '<div class="modal-foot">' +
-          '<a class="btn btn-primary" href="' + p.github + '" target="_blank" rel="noopener">' +
-            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg> GitHub</a>' +
-          '<a class="btn btn-ghost" href="mailto:dhaoui.yassine@outlook.com?subject=Regarding%20' + encodeURIComponent(p.title) + '">Contact me</a>' +
-        '</div>';
-      overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      modalClose.focus();
-    }
-    function closeModal() {
-      overlay.classList.remove('open');
-      document.body.style.overflow = '';
-      if (lastFocused) lastFocused.focus();
-    }
-    modalClose.addEventListener('click', closeModal);
-    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-
-    /* ---------- Footer year ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
-  })();
   </script>
 </body>
 </html>
