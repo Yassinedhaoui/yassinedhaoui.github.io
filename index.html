@@ -121,17 +121,25 @@
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
     .btn svg { width: 17px; height: 17px; }
 
-    /* ============ Hero ============ */
+    /* ============ Hero + Server Rack Background ============ */
     .hero { padding-top: calc(var(--nav-h) + 70px); padding-bottom: 90px; position: relative; overflow: hidden; }
     .hero::before {
       content: ""; position: absolute; inset: 0; z-index: 0;
       background:
-        radial-gradient(900px 500px at 78% -8%, rgba(56,189,248,.16), transparent 60%),
-        radial-gradient(700px 480px at 10% 12%, rgba(52,211,153,.12), transparent 55%);
+        linear-gradient(180deg, rgba(10,15,22,.72) 0%, rgba(10,15,22,.84) 65%, var(--bg) 100%),
+        radial-gradient(900px 500px at 78% -8%, rgba(56,189,248,.18), transparent 60%),
+        radial-gradient(700px 480px at 10% 12%, rgba(52,211,153,.14), transparent 55%);
       pointer-events: none;
     }
+    .rack-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      opacity: .24;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 65% 38%, #000 25%, transparent 82%);
+              mask-image: radial-gradient(ellipse 85% 75% at 65% 38%, #000 25%, transparent 82%);
+    }
+    .rack-bg svg { width: 100%; height: 100%; object-fit: cover; display: block; }
     .grid-overlay {
-      position: absolute; inset: 0; z-index: 0; opacity: .4; pointer-events: none;
+      position: absolute; inset: 0; z-index: 0; opacity: .28; pointer-events: none;
       background-image:
         linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
@@ -139,27 +147,27 @@
       -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 30%, transparent 78%);
               mask-image: radial-gradient(circle at 50% 30%, #000 30%, transparent 78%);
     }
-    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr .9fr; gap: 50px; align-items: center; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr .95fr; gap: 50px; align-items: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px;
-      border: 1px solid var(--border-2); background: var(--surface); font-size: .82rem; color: var(--muted);
+      border: 1px solid var(--border-2); background: rgba(18,26,37,.88); font-size: .82rem; color: var(--muted);
       font-family: var(--mono); margin-bottom: 22px;
     }
     .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: pulse 2s infinite; }
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6);} 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0);} 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0);} }
     .hero h1 { font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
-    .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero .role { font-family: var(--mono); color: var(--muted); font-size: clamp(.92rem, 1.9vw, 1.1rem); margin-top: 16px; font-weight: 500; line-height: 1.5; }
     .hero .role .hl { color: var(--accent); font-weight: 600; }
     .hero p.lead { color: var(--muted); margin-top: 18px; max-width: 560px; font-size: 1.04rem; }
-    .hero-cta { display: flex; gap: 13px; margin-top: 30px; flex-wrap: wrap; }
+    .hero-actions { display: flex; gap: 13px; margin-top: 30px; flex-wrap: wrap; }
     .hero-meta { display: flex; gap: 26px; margin-top: 34px; flex-wrap: wrap; }
     .hero-meta .item .k { font-family: var(--mono); font-size: .78rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: .1em; }
     .hero-meta .item .v { font-weight: 600; font-size: 1.05rem; margin-top: 2px; }
 
-    /* Hero visual card */
+    /* Hero terminal card */
     .hero-card {
-      background: linear-gradient(160deg, var(--surface), var(--bg-2)); border: 1px solid var(--border);
+      width: 100%;
+      background: linear-gradient(160deg, rgba(18,26,37,.94), rgba(13,20,29,.96)); border: 1px solid var(--border);
       border-radius: 18px; padding: 22px; box-shadow: var(--shadow); position: relative; overflow: hidden;
     }
     .hero-card .topbar { display: flex; align-items: center; gap: 7px; margin-bottom: 16px; }
@@ -174,25 +182,7 @@
     .skillbars .sb .track { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
     .skillbars .sb .fill { height: 100%; background: var(--grad); border-radius: 99px; width: 0; transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
 
-    /* Hero avatar + actions */
-    .hero-visual { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-    .avatar-wrap {
-      position: relative; width: 226px; height: 226px; border-radius: 50%; padding: 4px; flex-shrink: 0;
-      background: var(--grad); box-shadow: 0 24px 55px -22px rgba(56,189,248,.7);
-    }
-    .avatar-wrap::before {
-      content: ""; position: absolute; inset: -7px; border-radius: 50%; z-index: -1;
-      background: var(--grad-soft); filter: blur(10px); opacity: .8;
-    }
-    .avatar-fallback {
-      position: absolute; inset: 4px; border-radius: 50%; background: var(--surface-2);
-      display: grid; place-items: center; font-family: var(--mono); font-weight: 800; font-size: 2.9rem; color: var(--accent);
-    }
-    .avatar-img {
-      position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%;
-      object-fit: cover; object-position: center 15%; background: var(--surface-2); z-index: 1; transition: opacity .35s;
-    }
-    .hero-actions { display: flex; gap: 13px; margin-top: 30px; flex-wrap: wrap; }
+    /* Social row */
     .social-row { display: flex; align-items: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
     .social-row .lbl { font-family: var(--mono); font-size: .72rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: .14em; margin-right: 4px; }
     .soc-btn {
@@ -203,8 +193,8 @@
     .soc-btn.copied { color: var(--accent-2); border-color: var(--accent-2); }
     .soc-btn svg { width: 20px; height: 20px; }
 
-    /* ============ About ============ */
-    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: start; }
+    /* ============ About + Photo ============ */
+    .about-grid { display: grid; grid-template-columns: 1.15fr .95fr; gap: 44px; align-items: start; }
     .about-grid p { color: var(--muted); margin-bottom: 16px; }
     .about-grid p strong { color: var(--text); font-weight: 600; }
     .facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 6px; }
@@ -212,6 +202,36 @@
     .fact .ic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); margin-bottom: 10px; }
     .fact .ic svg { width: 19px; height: 19px; }
     .fact h4 { font-size: .95rem; } .fact p { font-size: .84rem; color: var(--muted); margin-top: 3px; }
+
+    .about-side { display: grid; gap: 18px; }
+    .profile-card {
+      background: linear-gradient(155deg, var(--surface), var(--bg-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .avatar-wrap {
+      position: relative; width: 132px; height: 132px; border-radius: 22px; padding: 3px; flex-shrink: 0;
+      background: var(--grad); box-shadow: 0 18px 40px -18px rgba(56,189,248,.65);
+    }
+    .avatar-fallback {
+      position: absolute; inset: 3px; border-radius: 19px; background: var(--surface-2);
+      display: grid; place-items: center; font-family: var(--mono); font-weight: 800; font-size: 2rem; color: var(--accent);
+    }
+    .avatar-img {
+      position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 19px;
+      object-fit: cover; object-position: center 15%; background: var(--surface-2); z-index: 1; transition: opacity .35s;
+    }
+    .profile-meta .p-tag {
+      font-family: var(--mono); font-size: .74rem; color: var(--accent-2);
+      text-transform: uppercase; letter-spacing: .1em;
+    }
+    .profile-meta h3 { font-size: 1.15rem; margin-top: 4px; }
+    .profile-meta p { font-size: .86rem; color: var(--muted); margin: 6px 0 0; }
 
     /* ============ Experience timeline ============ */
     .timeline { position: relative; padding-left: 30px; }
@@ -340,8 +360,6 @@
     /* ============ Responsive ============ */
     @media (max-width: 940px){
       .hero-inner { grid-template-columns: 1fr; gap: 38px; }
-      .hero-visual { order: -1; }
-      .avatar-wrap { width: 184px; height: 184px; }
       .about-grid { grid-template-columns: 1fr; gap: 30px; }
       .skills-grid { grid-template-columns: repeat(2,1fr); }
       .proj-grid { grid-template-columns: 1fr; }
@@ -362,6 +380,7 @@
       .skills-grid { grid-template-columns: 1fr; }
       section { padding: 74px 0; }
       .contact-card { padding: 32px 20px; }
+      .profile-card { flex-direction: column; text-align: center; }
     }
     @media (prefers-reduced-motion: reduce){
       html { scroll-behavior: auto; }
@@ -394,8 +413,41 @@
     </div>
   </header>
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO (Server Rack Background + Terminal) ============ -->
   <section class="hero" id="home">
+    <div class="rack-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rack 1 -->
+        <rect x="640" y="70" width="220" height="510" rx="10" stroke="#38bdf8" stroke-width="2" fill="#0d1722" fill-opacity="0.75"/>
+        <rect x="656" y="92" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <circle cx="674" cy="113" r="4" fill="#34d399"/><circle cx="688" cy="113" r="4" fill="#38bdf8"/><circle cx="702" cy="113" r="4" fill="#34d399"/>
+        <rect x="656" y="148" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <circle cx="674" cy="169" r="4" fill="#38bdf8"/><circle cx="688" cy="169" r="4" fill="#34d399"/><circle cx="702" cy="169" r="4" fill="#38bdf8"/>
+        <rect x="656" y="204" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <circle cx="674" cy="225" r="4" fill="#34d399"/><circle cx="688" cy="225" r="4" fill="#34d399"/>
+        <rect x="656" y="260" width="188" height="52" rx="4" stroke="#38bdf8" stroke-opacity="0.5" fill="#101b28"/>
+        <rect x="656" y="326" width="188" height="52" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <rect x="656" y="392" width="188" height="52" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <rect x="656" y="458" width="188" height="52" rx="4" stroke="#34d399" stroke-opacity="0.45" fill="#101b28"/>
+
+        <!-- Rack 2 -->
+        <rect x="895" y="70" width="220" height="510" rx="10" stroke="#34d399" stroke-opacity="0.75" stroke-width="2" fill="#0d1722" fill-opacity="0.75"/>
+        <rect x="911" y="92" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <circle cx="929" cy="113" r="4" fill="#34d399"/><circle cx="943" cy="113" r="4" fill="#38bdf8"/>
+        <rect x="911" y="148" width="188" height="42" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <circle cx="929" cy="169" r="4" fill="#38bdf8"/><circle cx="943" cy="169" r="4" fill="#34d399"/><circle cx="957" cy="169" r="4" fill="#38bdf8"/>
+        <rect x="911" y="204" width="188" height="56" rx="4" stroke="#38bdf8" stroke-opacity="0.45" fill="#101b28"/>
+        <rect x="911" y="274" width="188" height="56" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <rect x="911" y="344" width="188" height="56" rx="4" stroke="#2e3c50" fill="#121f2e"/>
+        <rect x="911" y="414" width="188" height="56" rx="4" stroke="#34d399" stroke-opacity="0.45" fill="#101b28"/>
+
+        <!-- Patch / Fiber links -->
+        <path d="M860 113 C880 113, 875 169, 895 169" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M860 169 C880 169, 875 113, 895 113" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M860 286 C880 286, 875 232, 895 232" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M860 484 C880 484, 875 442, 895 442" stroke="#34d399" stroke-width="1.5"/>
+      </svg>
+    </div>
     <div class="grid-overlay"></div>
     <div class="wrap hero-inner">
       <div>
@@ -411,6 +463,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download CV
           </a>
+          <a href="#about" class="btn btn-ghost">About &amp; Profile</a>
           <a href="#projects" class="btn btn-ghost">View Projects</a>
         </div>
         <div class="social-row reveal d3">
@@ -421,7 +474,7 @@
           <a class="soc-btn" href="https://github.com/Yassinedhaoui" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub profile">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
           </a>
-          <a class="soc-btn" href="/cdn-cgi/l/email-protection#a0c4c8c1cfd5c98ed9c1d3d3c9cec5e0cfd5d4cccfcfcb8ec3cfcd" title="Email" aria-label="Send email">
+          <a class="soc-btn" href="mailto:dhaoui.yassine@outlook.com" title="Email" aria-label="Send email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <button class="soc-btn copy-btn" type="button" data-email="dhaoui.yassine@outlook.com" title="Copy email address" aria-label="Copy email address">
@@ -435,14 +488,10 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal d2">
-        <div class="avatar-wrap">
-          <div class="avatar-fallback">YD</div>
-          <img class="avatar-img" src="yassine.png" alt="Yassine Dhaoui" onerror="this.style.opacity=0" />
-        </div>
+      <div class="reveal d2">
         <div class="hero-card">
-        <div class="topbar"><i></i><i></i><i></i><span class="title">yassine@lab — secure-wan</span></div>
-        <div class="term">
+          <div class="topbar"><i></i><i></i><i></i><span class="title">yassine@lab — secure-wan</span></div>
+          <div class="term">
 <span class="host">yd@coresw</span>:<span class="cmd">~</span>$ configure <span class="flag">--site</span> wan-core<br>
 <span class="cmt"># MPLS L3VPN backbone (3x Cisco PE)</span><br>
 <span class="ok">✓</span> OSPF underlay + LDP labels up<br>
@@ -453,19 +502,19 @@
 <span class="host">yd@iac</span>:<span class="cmd">~</span>$ terraform apply<br>
 <span class="ok">✓</span> VPC · subnets · IGW · SGs → LocalStack<br>
 <span class="cmt"># end-to-end connectivity: PASS</span>
-        </div>
-        <div class="skillbars" id="heroBars">
-          <div class="sb"><div class="lab"><span>Routing &amp; MPLS</span><span>90%</span></div><div class="track"><div class="fill" data-w="90%"></div></div></div>
-          <div class="sb"><div class="lab"><span>Network Security</span><span>85%</span></div><div class="track"><div class="fill" data-w="85%"></div></div></div>
-          <div class="sb"><div class="lab"><span>Virtualization</span><span>80%</span></div><div class="track"><div class="fill" data-w="80%"></div></div></div>
-          <div class="sb"><div class="lab"><span>Infrastructure as Code</span><span>72%</span></div><div class="track"><div class="fill" data-w="72%"></div></div></div>
-        </div>
+          </div>
+          <div class="skillbars" id="heroBars">
+            <div class="sb"><div class="lab"><span>Routing &amp; MPLS</span><span>90%</span></div><div class="track"><div class="fill" data-w="90%"></div></div></div>
+            <div class="sb"><div class="lab"><span>Network Security</span><span>85%</span></div><div class="track"><div class="fill" data-w="85%"></div></div></div>
+            <div class="sb"><div class="lab"><span>Virtualization</span><span>80%</span></div><div class="track"><div class="fill" data-w="80%"></div></div></div>
+            <div class="sb"><div class="lab"><span>Infrastructure as Code</span><span>72%</span></div><div class="track"><div class="fill" data-w="72%"></div></div></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
+  <!-- ============ ABOUT + PHOTO ============ -->
   <section id="about">
     <div class="wrap">
       <div class="section-head reveal">
@@ -493,8 +542,19 @@
             <div class="fact"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg></div><h4>Infrastructure as Code</h4><p>Terraform, LocalStack, cloud network foundations</p></div>
           </div>
         </div>
-        <div class="reveal d2">
-          <div class="skill-box" style="margin-bottom:18px">
+        <div class="about-side reveal d2">
+          <div class="profile-card">
+            <div class="avatar-wrap">
+              <div class="avatar-fallback">YD</div>
+              <img class="avatar-img" src="yassine.png" alt="Yassine Dhaoui" onerror="this.style.opacity=0" />
+            </div>
+            <div class="profile-meta">
+              <span class="p-tag">ISSAT Gafsa · Tunisia</span>
+              <h3>Yassine Dhaoui</h3>
+              <p>Networks &amp; Infrastructure Security engineering student focused on routing, firewalls, virtualization, and IaC.</p>
+            </div>
+          </div>
+          <div class="skill-box">
             <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 4 2 10l10 6 10-6z" stroke-linejoin="round"/><path d="M6 12v5c3 2 9 2 12 0v-5" stroke-linecap="round"/></svg></span>Education</h3>
             <div style="display:grid;gap:14px">
               <div><div style="font-weight:600">Engineering Degree — Networks &amp; Systems</div>
@@ -664,14 +724,14 @@
         <h2>Let's build secure infrastructure</h2>
         <p>Looking for a motivated network &amp; infrastructure security engineer for an internship or junior role? Reach out — I'm ready to contribute.</p>
         <div class="copy-row">
-          <span class="email" id="emailText"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e7a767f716b7730677f6d6d77707b5e716b6a72717175307d7173">[email&#160;protected]</a></span>
-          <button class="copy-btn" id="copyBtn" aria-label="Copy email address">
+          <span class="email" id="emailText">dhaoui.yassine@outlook.com</span>
+          <button class="copy-btn" id="copyBtn" data-email="dhaoui.yassine@outlook.com" aria-label="Copy email address">
             <svg id="copyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10" stroke-linecap="round"/></svg>
             <span id="copyLabel">Copy</span>
           </button>
         </div>
         <div class="socials">
-          <a href="/cdn-cgi/l/email-protection#89ede1e8e6fce0a7f0e8fafae0e7ecc9e6fcfde5e6e6e2a7eae6e4">
+          <a href="mailto:dhaoui.yassine@outlook.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg> Email
           </a>
           <a href="https://linkedin.com/in/yassine-dhaoui-b67a02321/" target="_blank" rel="noopener">
@@ -713,7 +773,7 @@
     </div>
   </div>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
   (function () {
     "use strict";
 
@@ -758,8 +818,7 @@
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add('is-visible');
-          // animate hero skill bars when visible
-          if (e.target.id === 'heroBars' || e.target.querySelector && e.target.querySelector('.fill')) {
+          if (e.target.id === 'heroBars' || (e.target.querySelector && e.target.querySelector('.fill'))) {
             e.target.querySelectorAll('.fill').forEach(f => { f.style.width = f.dataset.w; });
           }
           revealObserver.unobserve(e.target);
@@ -825,7 +884,7 @@
         ],
         tech: ['GNS3', 'Cisco IOS', 'MPLS L3VPN', 'OSPF', 'LDP', 'MP-BGP / VPNv4', 'VRF', 'pfSense'],
         verify: 'Validated with end-to-end connectivity tests across all four sites and confirmed LAN isolation between VRFs. Core protocols (OSPF, LDP, MP-BGP) verified in up/established state.',
-        github: 'https://github.com/Yassinedhaoui' /* TODO: replace with the real repo if published */
+        github: 'https://github.com/Yassinedhaoui'
       },
       {
         id: 'hospital',
@@ -844,7 +903,7 @@
         ],
         tech: ['Kaspersky', 'VNC Viewer', 'IPScan', 'VLANs', 'Structured Cabling', 'ERP'],
         verify: 'Stabilized endpoint and printer operation across the site, documented network addressing, and established reliable remote diagnostics for the IT team.',
-        github: 'https://github.com/Yassinedhaoui' /* TODO: replace with the real repo if published */
+        github: 'https://github.com/Yassinedhaoui'
       },
       {
         id: 'iac',
@@ -863,7 +922,7 @@
         ],
         tech: ['Terraform', 'LocalStack', 'VPC', 'Subnets', 'Route Tables', 'Internet Gateway', 'Security Groups'],
         verify: '`terraform plan` and `terraform apply` create the resources inside LocalStack; `terraform destroy` tears them down cleanly with no drift.',
-        github: 'https://github.com/Yassinedhaoui' /* TODO: replace with the real repo if published */
+        github: 'https://github.com/Yassinedhaoui'
       },
       {
         id: 'virt',
@@ -882,7 +941,7 @@
         ],
         tech: ['VMware', 'ESXi', 'vSphere', 'Docker', 'Ubuntu', 'Kali Linux', 'Windows Server', 'MySQL', 'Oracle SQL', 'Python', 'Java', 'C#'],
         verify: 'Multi-VM labs boot and network together reproducibly; containers run services consistently across rebuilds.',
-        github: 'https://github.com/Yassinedhaoui' /* TODO: replace with the real repo if published */
+        github: 'https://github.com/Yassinedhaoui'
       },
       {
         id: 'ad',
@@ -901,7 +960,7 @@
         ],
         tech: ['Windows Server', 'Active Directory', 'Group Policy', 'DNS', 'DHCP', 'pfSense', 'FortiGate'],
         verify: 'Domain join, policy application, and name/IP services validated across lab clients; edge firewall rules confirmed for segmented traffic.',
-        github: 'https://github.com/Yassinedhaoui' /* TODO: replace with the real repo if published */
+        github: 'https://github.com/Yassinedhaoui'
       }
     ];
 
@@ -940,7 +999,6 @@
         c.addEventListener('click', open);
         c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
       });
-      // observe new cards for reveal
       grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     }
 
@@ -1004,6 +1062,5 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   })();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69df105dc7937a8',t:'MTc5NzI1ODk5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69df105dc7937a8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
