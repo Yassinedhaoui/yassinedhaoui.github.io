@@ -193,6 +193,13 @@
     .fact .ic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); margin-bottom: 10px; }
     .fact .ic svg { width: 19px; height: 19px; }
     .fact h4 { font-size: .95rem; } .fact p { font-size: .84rem; color: var(--muted); margin-top: 3px; }
+    .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .skill-box h3 { font-size: 1.02rem; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .skill-box h3 .si { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); }
+    .skill-box h3 .si svg { width: 17px; height: 17px; }
+    .lang-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .lang-pill { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border-2); background: var(--surface); font-weight: 500; }
+    .lang-pill small { display: block; color: var(--muted); font-size: .76rem; font-family: var(--mono); }
 
     /* ============ Experience timeline ============ */
     .timeline { position: relative; padding-left: 30px; }
@@ -273,7 +280,7 @@
 
     /* ============ Skills ============ */
     .core-focus {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
     }
     .core-badge {
       font-family: var(--mono); font-size: .84rem; font-weight: 600;
@@ -282,15 +289,14 @@
     }
     .icon-tiles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+      gap: 16px;
     }
     .skill-tile {
       background: linear-gradient(160deg, rgba(24, 34, 47, 0.88), rgba(13, 20, 29, 0.95));
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 10px 14px;
+      padding: 18px 10px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -306,8 +312,8 @@
       box-shadow: 0 14px 28px -14px rgba(189, 120, 255, 0.45);
     }
     .skill-tile .tile-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       display: grid;
       place-items: center;
@@ -333,15 +339,6 @@
       color: var(--muted-2);
       font-family: var(--mono);
     }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-    .skill-box h3 { font-size: 1.02rem; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .skill-box h3 .si { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--grad-soft); color: var(--accent); }
-    .skill-box h3 .si svg { width: 17px; height: 17px; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .lang-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .lang-pill { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border-2); background: var(--surface); font-weight: 500; }
-    .lang-pill small { display: block; color: var(--muted); font-size: .76rem; font-family: var(--mono); }
 
     /* ============ Leadership ============ */
     .lead-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
@@ -383,7 +380,6 @@
       .node-left { left:4px; }
       .node-right { right:4px; }
       .about-grid { grid-template-columns: 1fr; gap: 28px; }
-      .skills-grid { grid-template-columns: repeat(2,1fr); }
       .proj-grid { grid-template-columns: 1fr; }
       .lead-grid { grid-template-columns: 1fr; }
     }
@@ -418,7 +414,6 @@
       .nav-cta { margin-left: 2px; }
       .nav-cta .btn { padding: 5px 10px; font-size: .72rem; border-radius: 8px; }
       .hamburger { display: none; }
-      .skills-grid { grid-template-columns: 1fr; }
       .contact-card { padding: 28px 18px; }
     }
     @media (max-width: 540px) {
@@ -786,51 +781,6 @@
           </div>
           <span class="tile-name">MySQL</span>
           <span class="tile-cat">Relational DB</span>
-        </div>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18" stroke-linecap="round"/></svg></span>Networking</h3>
-          <div class="skill-tags">
-            <span class="chip">IPv4 / IPv6</span><span class="chip">DNS · DHCP</span><span class="chip">Wi-Fi · Ethernet</span>
-            <span class="chip">TCP/IP</span><span class="chip">LAN / WAN</span><span class="chip">OSPF</span><span class="chip">RIP</span>
-            <span class="chip">MP-BGP</span><span class="chip">MPLS L3VPN</span><span class="chip">VLAN · STP</span><span class="chip">Cisco</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" stroke-linejoin="round"/></svg></span>Firewalls &amp; Systems</h3>
-          <div class="skill-tags">
-            <span class="chip">pfSense</span><span class="chip">FortiGate</span><span class="chip">NAT · DMZ · ACL</span>
-            <span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">Group Policy</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8" stroke-linecap="round"/></svg></span>Virtualization &amp; OS</h3>
-          <div class="skill-tags">
-            <span class="chip">VMware · ESXi · vSphere</span><span class="chip">Docker</span>
-            <span class="chip">GNS3</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Wireshark</span>
-            <span class="chip">Ubuntu</span><span class="chip">Kali Linux</span><span class="chip">Windows Server</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg></span>Cloud &amp; IaC</h3>
-          <div class="skill-tags">
-            <span class="chip">Terraform</span><span class="chip">LocalStack</span><span class="chip">VPC · Subnets</span>
-            <span class="chip">Route Tables</span><span class="chip">IGW</span><span class="chip">Security Groups</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Programming</h3>
-          <div class="skill-tags">
-            <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C#</span>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke-linecap="round"/></svg></span>Databases</h3>
-          <div class="skill-tags">
-            <span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Oracle SQL</span><span class="chip">SQLite</span>
-          </div>
         </div>
       </div>
     </div>
