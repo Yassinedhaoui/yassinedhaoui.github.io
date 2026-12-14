@@ -135,9 +135,19 @@
         radial-gradient(ellipse at 14% 80%, rgba(92,45,120,.12), transparent 40%),
         var(--bg);
     }
-    .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr .95fr; gap: clamp(28px, 6vw, 86px); align-items: center; }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr .95fr;
+      grid-template-rows: auto auto;
+      column-gap: clamp(28px, 6vw, 86px);
+      row-gap: 0;
+      align-items: center;
+    }
     .hero-network { position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity:.7; pointer-events:none; }
-    .hero-copy { position:relative; z-index:2; }
+    .hero-top { grid-column: 1; grid-row: 1; align-self: end; position: relative; z-index: 2; }
+    .hero-bottom { grid-column: 1; grid-row: 2; align-self: start; position: relative; z-index: 2; }
     .hero .badge {
       display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px;
       font-size: .82rem; font-family: var(--mono); margin-bottom: 20px;
@@ -157,7 +167,7 @@
     .hero-quicklinks a:hover { color:#fff; border-color:var(--accent); transform:translateY(-3px); box-shadow:0 8px 26px rgba(173,88,255,.2); }
     .hero-quicklinks svg { width:18px; height:18px; }
 
-    .hero-stage { min-height:470px; position:relative; display:grid; place-items:center; isolation:isolate; }
+    .hero-stage { grid-column: 2; grid-row: 1 / span 2; min-height:470px; position:relative; display:grid; place-items:center; isolation:isolate; }
     .portrait-panel { width:min(70%, 330px); height:420px; position:relative; z-index:2; border-radius:170px 170px 28px 28px; overflow:hidden; border:1px solid rgba(218,174,255,.42); background:linear-gradient(155deg,#39254a,#17121f 65%); box-shadow:0 28px 90px rgba(0,0,0,.52),0 0 50px rgba(188,91,218,.15); }
     .portrait-panel::before { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(180deg,transparent 56%,rgba(9,9,15,.88) 100%); }
     .portrait-img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
@@ -317,9 +327,10 @@
     /* ============ Responsive ============ */
     @media (max-width: 940px){
       section.snap-section { min-height: auto; justify-content: flex-start; padding: calc(var(--nav-h) + 38px) 0 56px; }
-      .hero-inner { grid-template-columns:1fr; gap:22px; }
-      .hero-stage { order: -1; width:min(100%,520px); margin:0 auto; min-height:390px; }
-      .hero-copy { order: 1; text-align:center; }
+      .hero-inner { grid-template-columns:1fr; grid-template-rows:auto; gap:20px; }
+      .hero-top { grid-column:1; grid-row:auto; order:1; text-align:center; }
+      .hero-stage { grid-column:1; grid-row:auto; order:2; width:min(100%,520px); margin:0 auto; min-height:390px; }
+      .hero-bottom { grid-column:1; grid-row:auto; order:3; text-align:center; }
       .hero .lead { margin-left:auto; margin-right:auto; }
       .hero-actions,.hero-quicklinks { justify-content:center; }
       .stage-code { right:8px; }
@@ -348,11 +359,11 @@
     @media (max-width: 540px) {
       section.hero.snap-section { padding-top:calc(var(--nav-h) + 20px); padding-bottom:36px; }
       .hero h1 { font-size:clamp(2.3rem,10.5vw,3.2rem); }
-      .hero .badge { margin-bottom: 14px; }
-      .hero .role { margin-top: 14px; }
-      .hero p.lead { margin-top: 12px; }
-      .hero-actions { margin-top: 18px; }
-      .hero-quicklinks { margin-top: 18px; }
+      .hero .badge { margin-bottom: 12px; }
+      .hero .role { margin-top: 0; }
+      .hero p.lead { margin-top: 10px; }
+      .hero-actions { margin-top: 16px; }
+      .hero-quicklinks { margin-top: 16px; }
       .hero-stage { min-height:330px; margin-top:0; }
       .portrait-panel { height:285px; width:min(64%,235px); border-radius:140px 140px 24px 24px; }
       .stage-code { top:14px; right:0; padding:8px 10px; }
@@ -401,9 +412,12 @@
       <g fill="#d5a4ff"><circle cx="220" cy="365" r="4"/><circle cx="380" cy="305" r="4"/><circle cx="740" cy="320" r="4"/><circle cx="960" cy="190" r="4"/><circle cx="820" cy="400" r="3"/></g>
     </svg>
     <div class="wrap hero-inner">
-      <div class="hero-copy">
+      <div class="hero-top">
         <span class="badge"><span class="pulse"></span> NETWORKS · SECURITY · SYSTEMS</span>
         <h1>Hello,<br />I'm <span class="grad">Yassine Dhaoui</span></h1>
+      </div>
+
+      <div class="hero-bottom">
         <div class="role">Network &amp; Systems Engineering Student<br /><span class="hl">Networks &amp; Infrastructure Security</span> · ISSAT Gafsa</div>
         <p class="lead">I build and secure network infrastructure, with hands-on experience in multi-site WAN design, MPLS L3VPN, and firewall configuration.</p>
         <div class="hero-actions">
