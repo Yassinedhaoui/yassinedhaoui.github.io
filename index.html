@@ -21,17 +21,17 @@
       --bg-2:      rgba(9, 14, 26, 0.52);
       --surface:   rgba(11, 18, 33, 0.78);
       --surface-2: rgba(18, 28, 50, 0.88);
-      --border:    rgba(72, 165, 255, 0.22);
-      --border-2:  rgba(189, 120, 255, 0.34);
+      --border:    rgba(56, 189, 248, 0.22);
+      --border-2:  rgba(56, 189, 248, 0.36);
       --text:      #eef4fc;
       --muted:     #b1c2d8;
       --muted-2:   #7c91ad;
-      --accent:    #bd78ff;
-      --accent-2:  #ff72c6;
-      --accent-3:  #38bdf8;
+      --accent:    #38bdf8;
+      --accent-2:  #0ea5e9;
+      --accent-3:  #60a5fa;
       --danger:    #f87171;
-      --grad:      linear-gradient(120deg, #a653ff, #f171c5);
-      --grad-soft: linear-gradient(135deg, rgba(56,189,248,.16), rgba(189,120,255,.16));
+      --grad:      linear-gradient(120deg, #2563eb, #38bdf8);
+      --grad-soft: linear-gradient(135deg, rgba(56,189,248,.16), rgba(37,99,235,.16));
       --shadow:    0 18px 45px -20px rgba(0,0,0,.8);
       --radius:    16px;
       --radius-sm: 10px;
@@ -53,7 +53,7 @@
       position: relative;
     }
 
-    /* Unified full-page background with image + guaranteed fallback */
+    /* Unified full-page background with image + guaranteed blue fallback */
     .page-bg-layer {
       position: fixed;
       inset: 0;
@@ -61,8 +61,8 @@
       pointer-events: none;
       background-color: #070b14;
       background-image:
-        radial-gradient(ellipse at 74% 28%, rgba(37, 130, 255, 0.24), transparent 50%),
-        radial-gradient(ellipse at 22% 72%, rgba(166, 83, 255, 0.16), transparent 52%),
+        radial-gradient(ellipse at 74% 28%, rgba(37, 130, 255, 0.26), transparent 52%),
+        radial-gradient(ellipse at 22% 72%, rgba(56, 189, 248, 0.16), transparent 55%),
         url("./network-systems-engineering-background.jpg");
       background-size: cover, cover, cover;
       background-position: center center, center center, center center;
@@ -81,7 +81,7 @@
     img { max-width: 100%; display: block; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     ul { list-style: none; }
-    ::selection { background: rgba(189,120,255,.32); color: #fff; }
+    ::selection { background: rgba(56,189,248,.32); color: #fff; }
 
     .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; position: relative; z-index: 2; }
     section.snap-section {
@@ -116,8 +116,8 @@
     .logo { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.01em; font-size: 1.02rem; flex-shrink: 0; }
     .logo .dot {
       width: 30px; height: 30px; border-radius: 9px; background: var(--grad);
-      display: grid; place-items: center; font-family: var(--mono); font-size: .82rem; color: #0b0614; font-weight: 800;
-      box-shadow: 0 6px 18px -6px rgba(189,120,255,.65);
+      display: grid; place-items: center; font-family: var(--mono); font-size: .82rem; color: #050b14; font-weight: 800;
+      box-shadow: 0 6px 18px -6px rgba(56,189,248,.65);
     }
     .logo span.sub { color: var(--muted); font-weight: 500; font-size: .82rem; font-family: var(--mono); }
     .nav-links { display: flex; align-items: center; gap: 4px; }
@@ -140,8 +140,8 @@
       font-weight: 600; font-size: .94rem; transition: transform .15s, box-shadow .25s, background .25s, border-color .25s;
       border: 1px solid transparent; white-space: nowrap;
     }
-    .btn-primary { background: var(--grad); color: #0b0614; box-shadow: 0 12px 28px -12px rgba(189,120,255,.75); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(255,114,198,.85); }
+    .btn-primary { background: var(--grad); color: #050b14; box-shadow: 0 12px 28px -12px rgba(56,189,248,.75); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(14,165,233,.85); }
     .btn-ghost { border-color: var(--border-2); color: var(--text); background: var(--surface); backdrop-filter: blur(8px); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
     .btn svg { width: 17px; height: 17px; }
@@ -167,41 +167,41 @@
     .hero .badge {
       display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px;
       font-size: .82rem; font-family: var(--mono); margin-bottom: 20px;
-      background: rgba(11, 18, 33, 0.82); border: 1px solid rgba(189,120,255,.32); color: #dce7f7;
+      background: rgba(11, 18, 33, 0.82); border: 1px solid rgba(56,189,248,.34); color: #dce7f7;
     }
-    .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: pulse 2s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6);} 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0);} 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0);} }
+    .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 0 rgba(56,189,248,.7); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(56,189,248,.6);} 70% { box-shadow: 0 0 0 9px rgba(56,189,248,0);} 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0);} }
     .hero h1 { font-size:clamp(2.7rem, 6vw, 5rem); line-height:.99; letter-spacing:-.055em; font-weight: 800; }
-    .hero h1 .grad { background:linear-gradient(110deg,#f7f1ff 3%,#cf8cff 47%,#ff8dcc 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero h1 .grad { background:linear-gradient(110deg,#f0f9ff 3%,#38bdf8 47%,#60a5fa 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
     .hero .role { margin-top:20px; font-family:var(--sans); color: var(--muted); font-size:clamp(.96rem,1.5vw,1.12rem); line-height:1.6; }
-    .hero .role .hl { color:#d29aff; font-weight: 600; }
+    .hero .role .hl { color:#38bdf8; font-weight: 600; }
     .hero p.lead { max-width:480px; margin-top:16px; color: var(--muted); font-size: 1.02rem; }
     .hero-actions { display: flex; gap: 13px; margin-top:25px; flex-wrap: wrap; }
     .hero-quicklinks { display:flex; align-items:center; gap:11px; margin-top:26px; }
     .hero-quicklinks > span { color:var(--muted-2); text-transform:uppercase; letter-spacing:.14em; font:600 .7rem var(--mono); margin-right:4px; }
-    .hero-quicklinks a { display:grid; place-items:center; width:39px; height:39px; border:1px solid rgba(195,162,218,.26); border-radius:11px; background:rgba(13,21,38,.8); color:#dce7f7; transition:.2s; }
-    .hero-quicklinks a:hover { color:#fff; border-color:var(--accent); transform:translateY(-3px); box-shadow:0 8px 26px rgba(173,88,255,.25); }
+    .hero-quicklinks a { display:grid; place-items:center; width:39px; height:39px; border:1px solid rgba(56,189,248,.28); border-radius:11px; background:rgba(13,21,38,.8); color:#dce7f7; transition:.2s; }
+    .hero-quicklinks a:hover { color:#fff; border-color:var(--accent); transform:translateY(-3px); box-shadow:0 8px 26px rgba(56,189,248,.28); }
     .hero-quicklinks svg { width:18px; height:18px; }
 
     .hero-stage { grid-column: 2; grid-row: 1 / span 2; min-height:470px; position:relative; display:grid; place-items:center; isolation:isolate; }
-    .portrait-panel { width:min(70%, 330px); height:420px; position:relative; z-index:2; border-radius:170px 170px 28px 28px; overflow:hidden; border:1px solid rgba(218,174,255,.45); background:linear-gradient(155deg,#2a264a,#111827 65%); box-shadow:0 28px 90px rgba(0,0,0,.6),0 0 50px rgba(56,189,248,.16); }
+    .portrait-panel { width:min(70%, 330px); height:420px; position:relative; z-index:2; border-radius:170px 170px 28px 28px; overflow:hidden; border:1px solid rgba(56,189,248,.48); background:linear-gradient(155deg,#172e52,#0d172a 65%); box-shadow:0 28px 90px rgba(0,0,0,.6),0 0 50px rgba(56,189,248,.2); }
     .portrait-panel::before { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(180deg,transparent 56%,rgba(7,11,20,.9) 100%); }
     .portrait-img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
-    .portrait-fallback { position:absolute; inset:0; z-index:0; display:grid; place-items:center; color:#d19aff; font:800 4rem var(--mono); background:radial-gradient(circle at 50% 30%,#2d375c,#0d1322 70%); }
+    .portrait-fallback { position:absolute; inset:0; z-index:0; display:grid; place-items:center; color:#38bdf8; font:800 4rem var(--mono); background:radial-gradient(circle at 50% 30%,#1e3a66,#0d1322 70%); }
     .portrait-caption { position:absolute; z-index:3; bottom:22px; left:22px; right:20px; display:flex; flex-direction:column; gap:3px; }
     .portrait-caption span { font:700 .8rem var(--mono); letter-spacing:.13em; color:#fff; }
-    .portrait-caption small { color:#cbbad9; font:500 .65rem var(--mono); letter-spacing:.1em; }
-    .stage-orbit { position:absolute; z-index:-1; border:1px solid rgba(204,141,255,.25); border-radius:50%; transform:rotate(-23deg); }
+    .portrait-caption small { color:#93c5fd; font:500 .65rem var(--mono); letter-spacing:.1em; }
+    .stage-orbit { position:absolute; z-index:-1; border:1px solid rgba(56,189,248,.26); border-radius:50%; transform:rotate(-23deg); }
     .orbit-one { width:95%; height:56%; }
-    .orbit-two { width:112%; height:72%; border-color:rgba(56,189,248,.18); transform:rotate(21deg); }
-    .stage-code { position:absolute; z-index:3; top:32px; right:-5px; display:flex; flex-direction:column; gap:5px; padding:12px 14px; border:1px solid rgba(203,154,245,.28); border-radius:12px; background:rgba(10,16,30,.88); box-shadow:0 12px 35px rgba(0,0,0,.35); font-family:var(--mono); }
-    .stage-code span { font-size:.61rem; letter-spacing:.15em; color:#b990d4; }
+    .orbit-two { width:112%; height:72%; border-color:rgba(96,165,250,.2); transform:rotate(21deg); }
+    .stage-code { position:absolute; z-index:3; top:32px; right:-5px; display:flex; flex-direction:column; gap:5px; padding:12px 14px; border:1px solid rgba(56,189,248,.3); border-radius:12px; background:rgba(10,16,30,.88); box-shadow:0 12px 35px rgba(0,0,0,.35); font-family:var(--mono); }
+    .stage-code span { font-size:.61rem; letter-spacing:.15em; color:#7dd3fc; }
     .stage-code b { color:#eef4fc; font-size:.72rem; font-weight:500; }
-    .stage-code i { color:#ff9bcf; font-style:normal; font-size:.57rem; }
-    .stage-node { position:absolute; z-index:3; display:flex; flex-direction:column; gap:4px; padding:11px 13px; min-width:150px; border:1px solid rgba(206,167,232,.26); border-radius:12px; background:rgba(11,18,33,.9); box-shadow:0 10px 30px rgba(0,0,0,.35); }
-    .stage-node b { font:600 .66rem var(--mono); letter-spacing:.1em; color:#f5eaff; }
+    .stage-code i { color:#38bdf8; font-style:normal; font-size:.57rem; }
+    .stage-node { position:absolute; z-index:3; display:flex; flex-direction:column; gap:4px; padding:11px 13px; min-width:150px; border:1px solid rgba(56,189,248,.28); border-radius:12px; background:rgba(11,18,33,.9); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+    .stage-node b { font:600 .66rem var(--mono); letter-spacing:.1em; color:#e0f2fe; }
     .stage-node small { font:500 .56rem var(--mono); letter-spacing:.03em; color:#b1c2d8; }
-    .node-dot { position:absolute; top:14px; right:13px; width:7px; height:7px; border-radius:50%; background:#ff72c6; box-shadow:0 0 12px #ff72c6; }
+    .node-dot { position:absolute; top:14px; right:13px; width:7px; height:7px; border-radius:50%; background:#38bdf8; box-shadow:0 0 12px #38bdf8; }
     .node-left { left:-8px; bottom:95px; }
     .node-right { right:-18px; bottom:62px; }
     .stage-location { position:absolute; left:50%; bottom:0; transform:translateX(-50%); color:#b1c2d8; font:600 .62rem var(--mono); letter-spacing:.18em; white-space:nowrap; }
@@ -231,7 +231,7 @@
     .tl-item:last-child { padding-bottom: 0; }
     .tl-item::before {
       content: ""; position: absolute; left: -30px; top: 5px; width: 16px; height: 16px; border-radius: 50%;
-      background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(189,120,255,.15);
+      background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(56,189,248,.16);
     }
     .tl-item .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 4px; }
     .tl-item .role { font-size: 1.1rem; font-weight: 700; }
@@ -240,7 +240,7 @@
     .tl-item .loc { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
     .tl-item ul.pts { display: grid; gap: 7px; }
     .tl-item ul.pts li { position: relative; padding-left: 22px; color: var(--muted); font-size: .93rem; }
-    .tl-item ul.pts li::before { content: "▸"; position: absolute; left: 0; color: var(--accent-2); }
+    .tl-item ul.pts li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
 
     /* ============ Projects ============ */
     .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
@@ -249,7 +249,7 @@
       font-size: .86rem; font-weight: 500; color: var(--muted); transition: all .2s; font-family: var(--mono); backdrop-filter: blur(8px);
     }
     .filter-tab:hover { color: var(--text); border-color: var(--accent); }
-    .filter-tab.active { background: var(--grad); color: #0b0614; border-color: transparent; font-weight: 600; }
+    .filter-tab.active { background: var(--grad); color: #050b14; border-color: transparent; font-weight: 600; }
     .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .proj-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -264,7 +264,7 @@
     .proj-card .pc-desc { color: var(--muted); font-size: .9rem; margin-top: 8px; flex: 1; }
     .proj-card .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .chip { font-family: var(--mono); font-size: .72rem; padding: 4px 9px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
-    .chip.cat { background: rgba(189,120,255,.14); border-color: rgba(189,120,255,.32); color: var(--accent); }
+    .chip.cat { background: rgba(56,189,248,.14); border-color: rgba(56,189,248,.34); color: var(--accent); }
     .proj-card .pc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; font-size: .85rem; color: var(--accent); font-weight: 600; }
     .proj-card .pc-foot .arrow { transition: transform .25s; }
     .proj-card:hover .pc-foot .arrow { transform: translateX(4px); }
@@ -297,7 +297,7 @@
     .mfield p { color: var(--muted); font-size: .95rem; }
     .mfield ul { display: grid; gap: 8px; }
     .mfield ul li { position: relative; padding-left: 22px; color: var(--muted); font-size: .94rem; }
-    .mfield ul li::before { content: "▸"; position: absolute; left: 0; color: var(--accent-2); }
+    .mfield ul li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
     .mfield .tech { display: flex; flex-wrap: wrap; gap: 8px; }
     .modal-foot { display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
 
@@ -308,7 +308,7 @@
     .core-badge {
       font-family: var(--mono); font-size: .84rem; font-weight: 600;
       padding: 8px 14px; border-radius: 999px;
-      background: var(--grad-soft); border: 1px solid rgba(189,120,255,.35); color: var(--text);
+      background: var(--grad-soft); border: 1px solid rgba(56,189,248,.36); color: var(--text);
     }
     .icon-tiles-grid {
       display: grid;
@@ -331,8 +331,8 @@
     }
     .skill-tile:hover {
       transform: translateY(-4px);
-      border-color: rgba(189, 120, 255, 0.55);
-      box-shadow: 0 14px 28px -14px rgba(189, 120, 255, 0.45);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 14px 28px -14px rgba(56, 189, 248, 0.45);
     }
     .skill-tile .tile-icon {
       width: 48px;
@@ -366,7 +366,7 @@
     /* ============ Leadership ============ */
     .lead-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
     .lead-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: relative; overflow: hidden; backdrop-filter: blur(8px); }
-    .lead-card .lc-badge { font-family: var(--mono); font-size: .76rem; color: var(--accent-2); margin-bottom: 10px; display: inline-block; }
+    .lead-card .lc-badge { font-family: var(--mono); font-size: .76rem; color: var(--accent); margin-bottom: 10px; display: inline-block; }
     .lead-card h3 { font-size: 1.12rem; } .lead-card .org { color: var(--accent); font-weight: 600; font-size: .92rem; margin-top: 3px; }
     .lead-card p { color: var(--muted); font-size: .9rem; margin-top: 12px; }
 
@@ -376,9 +376,9 @@
     .contact-card p { color: var(--muted); max-width: 520px; margin: 14px auto 28px; }
     .copy-row { display: inline-flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 12px; padding: 6px 6px 6px 16px; font-family: var(--mono); max-width: 100%; }
     .copy-row .email { font-size: .92rem; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .copy-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 9px; background: var(--grad); color: #0b0614; font-weight: 600; font-size: .85rem; transition: transform .15s; flex-shrink: 0; }
+    .copy-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 9px; background: var(--grad); color: #050b14; font-weight: 600; font-size: .85rem; transition: transform .15s; flex-shrink: 0; }
     .copy-btn:hover { transform: translateY(-1px); }
-    .copy-btn.copied { background: #34d399; }
+    .copy-btn.copied { background: #38bdf8; }
     .copy-btn svg { width: 15px; height: 15px; }
     .socials { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
     .socials a { display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface-2); font-size: .9rem; font-weight: 500; transition: .2s; }
@@ -687,7 +687,7 @@
 
         <!-- Python -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#facc15;">
+          <div class="tile-icon" style="color:#38bdf8;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-3.5 0-3.5 1.6-3.5 3.2V8h7v1H6.5C4.5 9 3 10.5 3 13s1.3 4 3.2 4H8v-2.2c0-1.6 1.4-2.8 3-2.8h4.5c1.4 0 2.5-1.1 2.5-2.5V6.2C18 4.4 16.2 3 12 3z"/><circle cx="9.8" cy="5.5" r=".8" fill="currentColor"/></svg>
           </div>
           <span class="tile-name">Python</span>
@@ -696,14 +696,14 @@
 
         <!-- Netmiko -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#bd78ff; font-size:.72rem;">NET</div>
+          <div class="tile-icon" style="color:#38bdf8; font-size:.72rem;">NET</div>
           <span class="tile-name">Netmiko</span>
           <span class="tile-cat">Network CLI</span>
         </div>
 
         <!-- Java -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#fb923c;">
+          <div class="tile-icon" style="color:#60a5fa;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10h10v5a4 4 0 01-4 4h-2a4 4 0 01-4-4v-5z"/><path d="M16 11h2a2 2 0 010 4h-2M9 4c0 1.5 2 1.5 2 3M13 4c0 1.5 2 1.5 2 3"/></svg>
           </div>
           <span class="tile-name">Java</span>
@@ -712,14 +712,14 @@
 
         <!-- C# -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#c084fc; font-size:.92rem;">C#</div>
+          <div class="tile-icon" style="color:#60a5fa; font-size:.92rem;">C#</div>
           <span class="tile-name">C#</span>
           <span class="tile-cat">Development</span>
         </div>
 
         <!-- Ubuntu -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#fb7185;">
+          <div class="tile-icon" style="color:#38bdf8;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="4" r="1.5" fill="currentColor"/><circle cx="18.9" cy="16" r="1.5" fill="currentColor"/><circle cx="5.1" cy="16" r="1.5" fill="currentColor"/></svg>
           </div>
           <span class="tile-name">Ubuntu</span>
@@ -737,7 +737,7 @@
 
         <!-- Oracle SQL -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#f87171; font-size:.66rem;">ORACLE</div>
+          <div class="tile-icon" style="color:#38bdf8; font-size:.66rem;">ORACLE</div>
           <span class="tile-name">Oracle SQL</span>
           <span class="tile-cat">Database</span>
         </div>
@@ -753,7 +753,7 @@
 
         <!-- VirtualBox -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#818cf8;">
+          <div class="tile-icon" style="color:#60a5fa;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 12h5l2-3 2 6 2-3h5"/></svg>
           </div>
           <span class="tile-name">VirtualBox</span>
@@ -762,7 +762,7 @@
 
         <!-- Cisco -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#22d3ee;">
+          <div class="tile-icon" style="color:#38bdf8;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12v4M9 9v7M12 6v10M15 9v7M19 12v4"/></svg>
           </div>
           <span class="tile-name">Cisco IOS</span>
@@ -771,14 +771,14 @@
 
         <!-- GNS3 -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#a78bfa; font-size:.75rem;">GNS3</div>
+          <div class="tile-icon" style="color:#38bdf8; font-size:.75rem;">GNS3</div>
           <span class="tile-name">GNS3</span>
           <span class="tile-cat">WAN Simulation</span>
         </div>
 
         <!-- pfSense -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#ff72c6;">
+          <div class="tile-icon" style="color:#38bdf8;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5L12 3z"/></svg>
           </div>
           <span class="tile-name">pfSense</span>
@@ -787,7 +787,7 @@
 
         <!-- Docker & IaC -->
         <div class="skill-tile">
-          <div class="tile-icon" style="color:#34d399;">
+          <div class="tile-icon" style="color:#38bdf8;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="8" rx="2"/><path d="M6 11V8h3v3M10 11V6h3v5M14 11V8h3v3"/></svg>
           </div>
           <span class="tile-name">Docker &amp; IaC</span>
