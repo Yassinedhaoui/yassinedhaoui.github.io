@@ -1138,27 +1138,6 @@
         github: 'https://github.com/Yassinedhaoui/aws-networking-infrastructure-terraform'
       },
       {
-        id: 'aws-networking-infra',
-        icon: 'cloud',
-        title: 'AWS Networking Infrastructure with Terraform, LocalStack & Docker',
-        cats: ['Cloud & IaC', 'Networking & WAN', 'Security & Firewalls'],
-        tags: ['Terraform', 'LocalStack', 'Docker', 'AWS VPC 10.0.0.0/16', 'Nginx Alpine'],
-        sub: 'Cloud & Network Lab · Dec 2026',
-        problem: 'Deploying and validating a segmented AWS network topology (10.0.0.0/16) with public and private subnets, security group rules, and a containerized web service requires a reproducible Infrastructure as Code workflow without cloud costs or manual setup.',
-        architecture: 'Modeled and deployed a segmented AWS network architecture (10.0.0.0/16) using Terraform against LocalStack (us-east-1, port 4566), including an Internet Gateway (Lab-IGW), a public subnet (10.0.1.0/24) with a public route table (0.0.0.0/0 -> Lab-IGW) and web_sg (SSH 22, HTTP 80) hosting web_server, an isolated private subnet (10.0.2.0/24) with db_sg hosting db_server, plus a local nginx:alpine container served on http://localhost:8080.',
-        key: [
-          'Provisioned VPC (10.0.0.0/16) with DNS support/hostnames and Lab-IGW attachment',
-          'Segmented Public-Subnet (10.0.1.0/24) and isolated Private-Subnet (10.0.2.0/24)',
-          'Configured Public-Route-Table and route table association for outbound traffic',
-          'Enforced web_sg (Web-Firewall: ports 22 & 80) and db_sg (DB-Firewall: scoped to web_sg)',
-          'Deployed web_server and db_server with Terraform outputs and terraform.tfvars.example',
-          'Built and ran an nginx:alpine container (Dockerfile & index.html) on port 8080 with Docker-only fallback'
-        ],
-        tech: ['Terraform', 'LocalStack', 'Docker', 'AWS VPC', 'AWS EC2', 'Nginx Alpine', 'HCL'],
-        verify: 'Validated Terraform configuration (terraform init, validate, plan, apply), checked resources in LocalStack (us-east-1, port 4566), and verified HTTP reachability on http://localhost:8080.',
-        github: 'https://github.com/Yassinedhaoui/aws-networking-infrastructure-terraform'
-      },
-      {
         id: 'virt',
         icon: 'server',
         title: 'Virtualization & Systems Lab Environments',
